@@ -1,0 +1,206 @@
+id: com.github.anshumax/world_bank_mcp_server
+name: World Bank MCP Server
+description: >
+  MCP server providing access to the World Bank Open Data API, enabling AI agents
+  to discover countries, list indicators, and analyze development statistics such
+  as population and poverty metrics.
+
+owner:
+  organisation: Independent
+  maintainer: Anshuman Saxena (anshumax)
+  repository: https://github.com/anshumax/world_bank_mcp_server
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2025-08 (last commit ~10 months ago)
+  version: not versioned (no releases published)
+  completeness: working MCP server with basic features
+
+data_source:
+  name: World Bank Open Data API
+  type: statistical database
+  access:
+    protocol: REST
+    format: JSON/XML
+    authentication: none required (public API)
+  endpoint:
+    base_url: https://api.worldbank.org
+  coverage:
+    indicators: ~1,600 (World Bank catalog)
+    geography: 200+ countries
+    domains:
+      - population
+      - poverty
+      - economic development
+      - health
+      - education
+  maintaining_body: World Bank
+
+scope:
+  capabilities:
+    - list countries
+    - list indicators
+    - analyze indicators across countries
+  granularity:
+    - country-level
+    - annual time series
+  typical_indicators:
+    - population segments
+    - poverty measures
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (local process)
+  deployment:
+    - local Python runtime
+    - Smithery hosting
+  tools:
+    count: minimal (not explicitly enumerated)
+    categories:
+      - country discovery
+      - indicator discovery
+      - indicator analysis
+
+capabilities:
+  pagination:
+    supported: yes (via World Bank API)
+  filtering:
+    supported: true
+    parameters:
+      - country
+      - indicator
+      - year
+  validation:
+    supported: minimal
+  caching:
+    supported: not explicit
+  logging:
+    supported: comprehensive logging feature
+  error_handling:
+    behavior: API-driven responses
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: World Bank Open Data
+  data_pipeline:
+    - step: MCP request
+    - step: query World Bank API
+    - step: return results to agent
+  transformation:
+    minimal (basic analysis layer over API)
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: World Bank Open Data API"
+  ownership_note: >
+    Data owned by the World Bank; MCP server is a third-party implementation.
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: World Bank data updates
+  freshness_signal: implicit via time series
+
+quality:
+  completeness: high (broad development indicators)
+  strengths:
+    - authoritative global development dataset
+    - no authentication required
+    - simple discover/analyze workflow
+  limitations:
+    - limited metadata enrichment
+    - fewer tools compared to richer MCPs (e.g., UNICEF)
+    - unclear validation and schema handling
+
+risks:
+  hallucination:
+    level: low-to-medium
+    description: grounded in API, but limited validation
+  truncation:
+    level: low
+    description: depends on API result size
+  schema_drift:
+    level: low
+    description: stable API
+  stale_data:
+    level: low
+    description: maintained upstream
+  interpretation_risk:
+    level: medium
+    description: development indicators often require context
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - World Bank Open Data API
+  ecosystem:
+    archetype: direct_wrapper
+    comparable_to:
+      - UNHCR MCP (similar simplicity)
+      - FRED MCP (but less feature-rich)
+  interoperability:
+    standards:
+      - country codes (ISO-like)
+      - economic indicator conventions
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  deployment:
+    - local execution
+  containerization:
+    - Dockerfile provided
+
+performance:
+  response_mode: API passthrough + light analysis
+  latency: dependent on World Bank API
+  scalability:
+    - local deployment
+    - container-based scaling possible
+
+usage:
+  intended_users:
+    - AI assistants
+    - analysts exploring development data
+    - developers building data tools
+  typical_use_cases:
+    - country-level comparisons
+    - indicator exploration
+    - development metrics analysis
+  not_recommended_for:
+    - complex ETL pipelines
+    - heavy statistical modeling
+
+prompting:
+  recommended_patterns:
+    - specify country and indicator
+    - refine queries with year filters
+    - explore indicators before querying
+  anti_hallucination:
+    - rely on API-driven outputs
+    - cross-check with World Bank portal when critical
+
+development:
+  language: Python
+  runtime:
+    - executed via `uv run world_bank_mcp_server`
+  dependencies:
+    - Python-based MCP framework
+  deployment:
+    - local development
+    - Smithery integration
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/anshumax/world_bank_mcp_server
+  maintained_by: MCP Registry contributors

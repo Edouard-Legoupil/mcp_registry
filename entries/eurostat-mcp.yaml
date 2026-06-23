@@ -1,0 +1,221 @@
+id: com.github.ano-kuhanathan/eurostat-mcp
+name: Eurostat MCP Server
+description: >
+  MCP server providing programmatic access to Eurostat statistical data,
+  enabling dataset discovery, metadata inspection, and filtered queries
+  across European economic, demographic, and trade datasets.
+
+owner:
+  organisation: Independent
+  maintainer: ano-kuhanathan
+  repository: https://github.com/ano-kuhanathan/eurostat-mcp
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-01 (~5 months ago initial commit)
+  version: not versioned
+  completeness: functional MCP server with core querying and export features
+
+data_source:
+  name: Eurostat
+  type: statistical database
+  access:
+    protocols:
+      - SDMX 3.0 (general datasets)
+      - SDMX 2.1 Comext API (trade datasets)
+    format: SDMX-JSON
+    authentication: none required
+  endpoint:
+    base_url: https://ec.europa.eu/eurostat
+  coverage:
+    geography: EU member states + aggregates
+    domains:
+      - GDP and macroeconomics
+      - labor market (unemployment)
+      - population
+      - trade and production (Comext)
+  standards:
+    - SDMX
+
+scope:
+  data_types:
+    - time series
+    - statistical indicators
+  granularity:
+    - country-level (EU-focused)
+    - time-based (monthly, quarterly, annual)
+  primary_features:
+    - dataset discovery
+    - metadata exploration
+    - filtered querying
+    - data export
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (Python runtime)
+  deployment:
+    - local execution via Python or uv
+  tools:
+    - name: search_datasets
+      description: search datasets by keyword
+    - name: get_dataset_info
+      description: retrieve metadata and dimensions
+    - name: query_eurostat_data
+      description: query data with filters (geo, time, etc.)
+    - name: get_available_values
+      description: list valid values for dataset dimensions
+    - name: list_popular_datasets
+      description: show commonly used datasets
+    - name: export_to_csv
+      description: export query results as CSV
+    - name: export_multiple_datasets
+      description: batch export datasets
+
+capabilities:
+  pagination:
+    supported: implicit (API-driven)
+  filtering:
+    supported: strong
+    parameters:
+      - geo
+      - time_period
+      - dataset-specific filters
+  validation:
+    supported: moderate
+    method:
+      - dimension value lookup via tool
+  export:
+    supported: yes (CSV, batch export)
+  multi_api:
+    supported: true (SDMX 3.0 + Comext SDMX 2.1)
+  caching:
+    supported: not explicit
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: Eurostat statistical system
+  data_pipeline:
+    - step: MCP tool invocation
+    - step: dataset discovery or metadata lookup
+    - step: API request (SDMX / Comext)
+    - step: formatted response or export
+  transformation:
+    minimal (thin wrapper with export utilities)
+  storage:
+    stateless (except local file export)
+  attribution_required: true
+  citation: "Source: Eurostat"
+  ownership_note: >
+    Data is produced by Eurostat (European Commission); MCP is a third-party wrapper.
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: Eurostat publication cycles
+  freshness_signal: implicit via dataset timestamps
+
+quality:
+  completeness: high (EU statistical coverage)
+  strengths:
+    - supports both SDMX 3.0 and legacy Comext API
+    - dataset discovery + metadata tools
+    - built-in export workflow (rare among MCPs)
+  limitations:
+    - minimal validation layer
+    - no explicit AI guidance (prompt templates, glossary)
+    - early-stage implementation (single commit)
+
+risks:
+  hallucination:
+    level: low-to-medium
+    description: API-grounded, but limited guidance layer
+  truncation:
+    level: low
+  schema_drift:
+    level: medium
+    description: two API versions (SDMX 2.1 vs 3.0)
+  stale_data:
+    level: low
+  protocol_inconsistency:
+    level: medium
+    description: differences between SDMX 2.1 Comext and SDMX 3.0 datasets
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - protocol_mismatch
+    - grounding_failure
+
+relationships:
+  upstream:
+    - Eurostat SDMX API
+    - Eurostat Comext API
+  ecosystem:
+    archetype: direct_wrapper
+    comparable_to:
+      - IMF MCP (SDMX-based, more structured)
+      - OECD MCP (SDMX-based, more enriched)
+  interoperability:
+    standards:
+      - SDMX 2.1
+      - SDMX 3.0
+      - ISO country codes
+
+security:
+  authentication_required: false
+  data_sensitivity: public statistical data
+  license: MIT
+  deployment:
+    - local Python process
+
+performance:
+  response_mode: API-driven
+  latency: dependent on Eurostat endpoints
+  optimization:
+    - export reduces repeated queries
+  scalability:
+    - local execution
+
+usage:
+  intended_users:
+    - AI assistants
+    - EU policy analysts
+    - data scientists
+  typical_use_cases:
+    - GDP and unemployment analysis
+    - EU country comparisons
+    - trade flow analysis via Comext
+  not_recommended_for:
+    - large-scale ETL without batching
+
+prompting:
+  recommended_patterns:
+    - search datasets before querying
+    - use dataset IDs explicitly
+    - apply geo + time filters
+  anti_hallucination:
+    - rely on metadata tools before querying
+    - verify datasets via Eurostat portal if critical
+
+development:
+  language: Python
+  runtime:
+    - Python 3.10+
+  execution:
+    - python server.py
+    - uv run server.py
+  dependencies:
+    - requests / SDMX tooling
+  examples:
+    - included examples folder
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/ano-kuhanathan/eurostat-mcp
+  maintained_by: MCP Registry contributors

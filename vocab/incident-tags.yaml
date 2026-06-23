@@ -1,0 +1,13 @@
+incident_tags:
+
+  stale_data:
+    description: Data not updated in sync with source
+
+  schema_drift:
+    description: Upstream schema changed unexpectedly
+
+  grounding_failure:
+    description: Output not traceable to real data
+
+  truncation:
+    description: Partial or incomplete results returned

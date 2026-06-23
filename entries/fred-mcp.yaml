@@ -1,0 +1,220 @@
+id: org.stefanoamorelli/fred-mcp-server
+name: FRED MCP Server (Federal Reserve Economic Data)
+description: >
+  MCP server providing access to the full Federal Reserve Economic Data (FRED)
+  catalog, enabling AI agents to query over 800,000 economic time series across
+  macroeconomic, financial, and demographic domains.
+
+owner:
+  organisation: Independent
+  maintainer: Stefano Amorelli
+  repository: https://github.com/stefanoamorelli/fred-mcp-server
+
+status:
+  maturity: production
+  lifecycle: active
+  last_updated: 2026-05 (recent commits ~last month)
+  version: 1.0.2 (documented release)
+  completeness: full MCP implementation with documented tools and deployment paths
+
+data_source:
+  name: Federal Reserve Economic Data (FRED)
+  type: economic statistical database
+  access:
+    protocol: REST API
+    format: JSON/XML
+    authentication: API key required
+  endpoint:
+    base_url: https://fred.stlouisfed.org/
+  coverage:
+    indicators: 800,000+ time series
+    domains:
+      - macroeconomics
+      - labor markets
+      - inflation
+      - national accounts
+      - financial markets
+      - demographics
+  maintaining_body: Federal Reserve Bank of St. Louis
+  note: >
+    Project is not affiliated with or endorsed by the Federal Reserve.
+
+scope:
+  data_types:
+    - time series data
+    - economic indicators
+  granularity:
+    - country-level (primarily US)
+    - international datasets (partial)
+  frequency:
+    - daily
+    - monthly
+    - quarterly
+    - annual
+  units:
+    - rates
+    - indices
+    - absolute values
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (local process)
+    - HTTP streaming supported
+  deployment:
+    - local (Node.js)
+    - Docker container
+    - Smithery hosting
+  tools:
+    count: 3
+    description: >
+      Core tools enabling browsing, searching, and retrieving economic time series data.
+
+capabilities:
+  pagination:
+    supported: yes (via FRED API parameters)
+  filtering:
+    supported: true
+    parameters:
+      - series_id
+      - date_range
+      - frequency
+  validation:
+    supported: partial (API-level)
+  caching:
+    supported: not explicit (dependent on deployment)
+  error_handling:
+    behavior: API-driven errors returned to client
+  scale:
+    supports_large_catalog: true (800k+ series)
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: FRED database (Federal Reserve Bank of St. Louis)
+  data_pipeline:
+    - step: MCP tool invocation
+    - step: API query to FRED
+    - step: response passthrough/formatting
+  transformation:
+    minimal (thin wrapper around FRED API)
+  storage:
+    stateless
+  attribution_required: true
+  citation:
+    - Amorelli (2025) MCP server DOI
+    - Federal Reserve FRED database
+  ownership_note: >
+    Data owned by Federal Reserve Bank of St. Louis; MCP server is third-party wrapper.
+
+freshness:
+  sync_mode: real-time API
+  update_dependency: FRED backend updates
+  freshness_signal: implicit via timestamps in time series
+
+quality:
+  completeness: very high (comprehensive economic coverage)
+  strengths:
+    - massive indicator catalog
+    - high-quality official economic data
+    - consistent time series structure
+  limitations:
+    - requires API key setup
+    - more limited metadata enrichment vs advanced MCPs
+    - primarily US-focused coverage
+
+risks:
+  hallucination:
+    level: low
+    description: strong grounding due to direct API access
+  truncation:
+    level: low
+    description: depends on query size limits
+  schema_drift:
+    level: low
+    description: stable API maintained by FRED
+  stale_data:
+    level: low
+    description: near real-time updates from official source
+  misuse:
+    level: medium
+    description: economic data may be misinterpreted without context
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - FRED API (Federal Reserve St. Louis)
+  ecosystem:
+    archetype: direct_wrapper
+    comparable_to:
+      - UNHCR MCP (thin API wrapper)
+      - IMF or World Bank MCPs
+  interoperability:
+    standards:
+      - time series conventions
+      - economic indicator metadata
+
+security:
+  authentication_required: true (API key)
+  data_sensitivity: public
+  license: AGPL-3.0
+  deployment_options:
+    - local
+    - containerized (Docker)
+  secret_management:
+    - FRED_API_KEY environment variable
+
+performance:
+  response_mode: API passthrough
+  latency: dependent on FRED API
+  scalability:
+    - horizontally scalable via container deployment
+  optimization:
+    - relies on upstream API performance
+
+usage:
+  intended_users:
+    - economists
+    - data scientists
+    - AI agents querying economic indicators
+  typical_use_cases:
+    - macroeconomic analysis
+    - time series retrieval
+    - financial trend analysis
+  not_recommended_for:
+    - offline analytics without caching layer
+    - complex transformations (handled externally)
+
+prompting:
+  recommended_patterns:
+    - specify series_id explicitly when known
+    - filter by date range for efficiency
+    - combine multiple calls for analysis
+  anti_hallucination:
+    - prefer direct series retrieval over inferred indicators
+    - validate against FRED portal if critical
+
+development:
+  language: TypeScript / Node.js
+  runtime:
+    - Node.js (PNPM-based build)
+  deployment:
+    - local build
+    - Docker container
+    - Smithery integration
+  testing:
+    - dedicated test suite
+    - documented testing strategy
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/stefanoamorelli/fred-mcp-server
+  maintained_by: MCP Registry contributors

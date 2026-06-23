@@ -1,0 +1,236 @@
+id: gov.uscensus/us-census-bureau-data-api-mcp
+name: U.S. Census Bureau Data API MCP
+description: >
+  MCP server connecting AI assistants to official U.S. Census Bureau statistics,
+  providing access to datasets from the Census Data API and additional Census
+  sources, with enhanced local indexing for search and query performance.
+
+owner:
+  organisation: U.S. Census Bureau
+  repository: https://github.com/uscensusbureau/us-census-bureau-data-api-mcp
+  maintainers:
+    - Census Bureau contributors (official project)
+
+status:
+  maturity: advanced
+  lifecycle: active
+  last_updated: 2026-03 (~3 months ago latest commit) 
+  version: not explicitly versioned (continuous development)
+  completeness: full MCP implementation with data ingestion, indexing, and tooling
+
+data_source:
+  name: U.S. Census Bureau Data API
+  type: statistical database
+  access:
+    protocol: REST API
+    format: JSON
+    authentication: API key required 
+  endpoint:
+    base_url: https://api.census.gov
+  coverage:
+    geography: United States (national, state, county, sub-county)
+    domains:
+      - population
+      - demographics
+      - housing
+      - economic census
+      - business statistics
+  sources:
+    - Census Data API
+    - additional official Census datasets 
+
+scope:
+  data_types:
+    - tabular statistical data
+    - time series
+  granularity:
+    - national → local (fine geographic resolution)
+  features:
+    - dataset search
+    - table-level querying
+    - geographic filtering
+    - enriched metadata indexing
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio via script launcher
+    - Docker-based execution 
+  deployment:
+    - Docker (primary)
+    - local Node.js environment
+  tools:
+    categories:
+      - dataset discovery
+      - table search
+      - data retrieval
+      - metadata inspection
+  prompts:
+    supported: yes
+    description: predefined prompts for common Census queries 
+
+capabilities:
+  pagination:
+    supported: yes (API-level)
+  filtering:
+    supported: strong
+    parameters:
+      - geography (state, county, subdivision, etc.)
+      - variables (dataset columns)
+      - time (where applicable)
+  validation:
+    supported: moderate-to-strong
+    mechanisms:
+      - schema derived from Census datasets
+  caching:
+    supported: yes (local database)
+    description: >
+      Data is partially ingested into a local Postgres database to improve
+      search and query performance. 
+  indexing:
+    supported: yes
+    description: local DB enables advanced search across datasets/tables
+  workflow:
+    hybrid:
+      - local indexed search
+      - live API queries
+
+provenance:
+  level: transformed
+  source_of_truth: U.S. Census Bureau
+  data_pipeline:
+    - step: MCP tool invocation
+    - step: query local indexed database (metadata/search)
+    - step: fetch data from Census API (live)
+    - step: combine results for response
+  transformation:
+    description: >
+      Adds indexing, local storage, and search capabilities on top of
+      official Census API.
+  storage:
+    - local Postgres database (metadata + cached data) 
+  attribution_required: true
+  citation: "Source: U.S. Census Bureau"
+  ownership_note: >
+    Official U.S. Census data; MCP server maintained by the Census Bureau.
+
+freshness:
+  sync_mode: hybrid (local + API)
+  update_dependency:
+    - Census API updates
+    - manual / scripted DB refresh
+  freshness_signal: partial (depends on sync timing)
+
+quality:
+  completeness: very high (official national dataset)
+  strengths:
+    - authoritative official data source
+    - fine-grained geographic coverage
+    - indexed search improves usability
+    - strong engineering (Docker, DB, scripts)
+  limitations:
+    - requires setup (Docker + DB seeding)
+    - potential lag between API and local DB cache
+    - US-focused only
+
+risks:
+  hallucination:
+    level: low
+    description: strong grounding in official data
+  truncation:
+    level: low
+  schema_drift:
+    level: low
+    description: managed by Census data standards
+  stale_data:
+    level: medium
+    description: depends on local DB sync with API
+  complexity_risk:
+    level: medium
+    description: setup and architecture more complex than typical MCPs
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_cache
+    - schema_drift
+    - grounding_failure
+    - ingestion_error
+
+relationships:
+  upstream:
+    - U.S. Census Bureau Data API
+  dependencies:
+    - local Postgres database
+    - MCP TypeScript SDK 
+  ecosystem:
+    archetype: enriched_wrapper
+    comparable_to:
+      - OECD MCP (rich UX layer)
+      - UNICEF MCP (metadata + validation)
+  interoperability:
+    standards:
+      - Census geographic codes
+      - tabular statistical schemas
+
+security:
+  authentication_required: true (API key) 
+  data_sensitivity: public official data
+  deployment:
+    - Docker containers
+  secrets:
+    - CENSUS_API_KEY environment variable 
+
+performance:
+  response_mode: hybrid (local DB + API)
+  latency:
+    - fast for indexed search
+    - API-dependent for data fetch
+  optimization:
+    - local indexing
+    - pre-seeded datasets
+  scalability:
+    - container-based deployment
+
+usage:
+  intended_users:
+    - AI assistants
+    - policy analysts
+    - demographers
+    - data scientists
+  typical_use_cases:
+    - population and demographic queries
+    - local/regional analysis (county/subcounty)
+    - economic census analysis
+  not_recommended_for:
+    - lightweight setups (requires infra)
+    - global analysis (US-only dataset)
+
+prompting:
+  recommended_patterns:
+    - search datasets/tables before querying
+    - specify geography explicitly
+    - constrain variables and dimensions
+  anti_hallucination:
+    - rely on structured dataset queries
+    - use indexed search rather than free text
+
+development:
+  language: TypeScript / Node.js
+  runtime:
+    - Node.js 18+
+  infrastructure:
+    - Docker Compose
+    - Postgres database 
+  setup:
+    - DB migration + seeding required
+  testing:
+    - Vitest-based test suite 
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/uscensusbureau/us-census-bureau-data-api-mcp
+  maintained_by: MCP Registry contributors

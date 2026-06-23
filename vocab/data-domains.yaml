@@ -1,0 +1,8 @@
+data_domains:
+  - global_development
+  - macroeconomic
+  - agriculture_food
+  - humanitarian
+  - political_legislative
+  - national_statistics
+  - open_data_portal

@@ -1,0 +1,28 @@
+mcp_archetypes:
+
+  direct_wrapper:
+    description: Thin wrapper over a single API with minimal transformation.
+
+  enriched_wrapper:
+    description: Adds validation, normalization, and structured tooling.
+
+  focused_enriched_wrapper:
+    description: Narrow-scope enriched wrapper optimized for a specific domain.
+
+  domain_specific_enriched_wrapper:
+    description: Deep domain system covering a full sector with structured access.
+
+  portal_wrapper:
+    description: Interface to a data catalog rather than structured datasets.
+
+  balanced_enriched_wrapper:
+    description: Well-balanced multi-domain system with moderate complexity.
+
+  thin_sdmx_wrapper:
+    description: Lightweight SDMX exposure with minimal abstraction.
+
+  analytical_intelligence_wrapper:
+    description: Adds computed insights, scoring, or advanced analytics.
+
+  validated_workflow_wrapper:
+    description: Enforces structured query workflows to prevent errors.

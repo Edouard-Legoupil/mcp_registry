@@ -1,0 +1,247 @@
+id: com.github.isakskogstad/oecd-mcp
+name: OECD MCP Server
+description: >
+  MCP server providing AI-native access to OECD statistical datasets via the SDMX API,
+  enabling discovery, analysis, and comparison of economic, social, and environmental
+  indicators across OECD countries and partner economies.
+
+owner:
+  organisation: Independent
+  maintainer: Isak Skogstad
+  repository: https://github.com/isakskogstad/OECD-MCP
+
+status:
+  maturity: advanced
+  lifecycle: active
+  last_updated: 2026-04 (recent commit ~2 months ago)
+  version: ~4.0.0 (major redesign removing intermediate services)
+  completeness: full MCP implementation with strong UX and metadata layer
+
+data_source:
+  name: OECD Statistics (SDMX API)
+  type: statistical database
+  access:
+    protocol: SDMX API
+    format: SDMX-JSON
+    authentication: none required
+  endpoint:
+    base_url: OECD SDMX API
+  coverage:
+    datasets: 5,000+ datasets
+    countries: 38 OECD member countries + partners
+    domains:
+      - macroeconomics
+      - health
+      - education
+      - environment
+      - trade
+      - labor markets
+  categories:
+    count: 17 thematic categories
+  standards:
+    - SDMX
+
+scope:
+  data_types:
+    - time series (quarterly, annual, etc.)
+    - indicators and aggregates
+  granularity:
+    - country-level
+    - thematic dataset-level
+  disaggregation:
+    - dataset-specific (SDMX dimensions)
+  features:
+    - dataset discovery
+    - cross-country comparison
+    - guided analysis
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (Node.js runtime)
+  deployment:
+    - local (Node.js / npm)
+    - npx package (`oecd-mcp`)
+  tools:
+    count: 9
+    categories:
+      discovery:
+        - search_dataflows
+        - list_dataflows
+        - get_categories
+        - get_popular_datasets
+        - search_indicators
+      metadata:
+        - get_data_structure
+        - list_categories_detailed
+      data_access:
+        - query_data
+        - get_dataflow_url
+  resources:
+    - oecd://categories
+    - oecd://dataflows/popular
+    - oecd://countries
+    - oecd://filter-guide
+    - oecd://glossary
+    - oecd://llm-instructions
+    - oecd://api/info
+  prompt_templates:
+    supported: true
+    examples:
+      - economic analysis
+      - country comparisons
+      - regional focus
+
+capabilities:
+  pagination:
+    supported: implicit via API
+  filtering:
+    supported: strong (SDMX filters)
+  validation:
+    supported: high
+    mechanisms:
+      - structured dataset metadata
+      - filter guides
+      - glossary resources
+  caching:
+    supported: not explicit
+  schema_navigation:
+    supported: yes
+    description: dataset structures and dimensions are exposed
+  ai_guidance:
+    supported: yes (LLM instructions + prompt templates)
+  abstraction_layer:
+    strong (user-friendly data discovery tools)
+
+provenance:
+  level: transformed
+  source_of_truth: OECD SDMX API
+  data_pipeline:
+    - step: MCP tool invocation
+    - step: dataset discovery / metadata lookup
+    - step: SDMX query construction
+    - step: API request
+    - step: formatted response
+  transformation:
+    description: >
+      Adds discovery, metadata enrichment, prompt scaffolding, and structured
+      interaction layer on top of raw SDMX API.
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: OECD Statistics API"
+  ownership_note: >
+    Data owned by OECD; MCP provides enriched access layer.
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: OECD statistical releases
+  freshness_signal: implicit via dataset timestamps
+
+quality:
+  completeness: high (broad multi-domain coverage)
+  strengths:
+    - strong dataset discovery capabilities
+    - built-in guidance for AI usage
+    - structured metadata and taxonomy (17 categories)
+    - integrates prompt templates and resources
+  limitations:
+    - relies on SDMX complexity
+    - potential learning curve for advanced filters
+
+risks:
+  hallucination:
+    level: low
+    description: strong grounding through structured tools and metadata
+  truncation:
+    level: low
+  schema_drift:
+    level: low
+    description: SDMX ensures stability
+  stale_data:
+    level: low
+  complexity_risk:
+    level: medium
+    description: rich interface may confuse inexperienced users
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - OECD SDMX API
+  ecosystem:
+    archetype: enriched_wrapper
+    comparable_to:
+      - UNICEF MCP (similar enrichment layer)
+      - IMF MCP (similar SDMX foundation, less UX layer)
+  interoperability:
+    standards:
+      - SDMX
+      - ISO country codes
+  differentiation:
+    - strong discovery tooling
+    - integrated prompt templates
+    - explicit AI guidance layer
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  license: MIT
+  deployment:
+    - npm / npx execution
+    - local runtime
+
+performance:
+  response_mode: API-driven + metadata enrichment
+  latency: dependent on OECD API
+  optimization:
+    - reduced query complexity via discovery tools
+  scalability:
+    - local execution
+    - stateless design
+
+usage:
+  intended_users:
+    - AI assistants
+    - economists and analysts
+    - developers building data-driven tools
+  typical_use_cases:
+    - cross-country economic comparisons
+    - policy analysis
+    - thematic data exploration
+  not_recommended_for:
+    - direct bulk ETL without optimization
+
+prompting:
+  recommended_patterns:
+    - use discovery tools before querying data
+    - leverage categories and dataset search
+    - rely on provided prompt templates
+  anti_hallucination:
+    - follow structured discovery → query workflow
+    - use glossary and metadata resources
+    - prefer tool outputs over free-text reasoning
+
+development:
+  language: TypeScript / Node.js
+  runtime:
+    - Node.js (npm / npx)
+  packaging:
+    - published npm package (`oecd-mcp`)
+  architecture:
+    - direct OECD API access (removed intermediate services)
+  testing:
+    - test suite (vitest)
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/isakskogstad/OECD-MCP
+  maintained_by: MCP Registry contributors

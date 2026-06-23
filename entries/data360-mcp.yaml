@@ -1,0 +1,266 @@
+id: com.github.dividor/hdx-mcp
+name: Humanitarian Data Exchange MCP Server
+description: >
+  MCP server providing structured access to the Humanitarian Data Exchange (HDX)
+  API, enabling AI agents to query humanitarian datasets including population,
+  displacement, food security, climate, conflict, and operational context data.
+
+owner:
+  organisation: Independent
+  maintainer: dividor
+  repository: https://github.com/dividor/hdx-mcp
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2025-10 (~8 months ago commit) 
+  version: not explicitly versioned
+  completeness: broad domain coverage with multiple specialized tools
+
+data_source:
+  name: Humanitarian Data Exchange (HDX)
+  type: humanitarian data platform
+  access:
+    protocol: REST API
+    format: JSON
+    authentication:
+      required: true
+      mechanism: HDX APP IDENTIFIER (API key equivalent) 
+  endpoint:
+    base_url: https://data.humdata.org/hapi
+  coverage:
+    geography: global (country → subnational)
+    domains:
+      - population and demographics
+      - refugees and displacement
+      - humanitarian needs
+      - food security and poverty
+      - climate (rainfall)
+      - conflict events
+      - operational presence
+      - funding and coordination 
+  datasets:
+    description: curated humanitarian datasets from UN agencies and partners
+
+scope:
+  data_types:
+    - time series
+    - tabular humanitarian indicators
+    - geospatial metadata
+  granularity:
+    - country → admin1 → admin2
+  features:
+    - dataset discovery
+    - metadata exploration
+    - sector-based queries
+    - humanitarian indicators retrieval
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (Python runtime)
+  deployment:
+    - Docker
+    - local Python execution
+  tools:
+    count: ~25+
+    categories:
+      metadata:
+        - metadata_location_get
+        - metadata_dataset_get
+        - metadata_resource_get
+        - metadata_sector_get
+        - metadata_data_availability_get
+      affected_people:
+        - affected_people_refugees_get
+        - affected_people_idps_get
+        - affected_people_returnees_get
+        - affected_people_humanitarian_needs_get
+      geography:
+        - geography_infrastructure_baseline_population_get
+      climate:
+        - climate_rainfall_get
+      coordination:
+        - coordination_context_operational_presence_get
+        - coordination_context_funding_get
+        - coordination_context_conflict_events_get
+        - coordination_context_national_risk_get
+      food_security:
+        - food_security_nutrition_poverty_food_security_get
+        - food_security_nutrition_poverty_food_prices_get
+        - food_security_nutrition_poverty_poverty_rate_get
+      utilities:
+        - util_version_get 
+
+capabilities:
+  pagination:
+    supported: API-driven
+  filtering:
+    supported: strong
+    parameters:
+      - location (country/admin level)
+      - sector
+      - time period
+  validation:
+    supported: moderate
+  caching:
+    supported: not explicit
+  discovery:
+    supported: strong
+    description: metadata-first exploration across datasets
+  domain_specialization:
+    supported: high (humanitarian sector)
+
+provenance:
+  level: enriched_wrapper
+  source_of_truth: HDX platform
+  data_pipeline:
+    - MCP request
+    - HDX API query
+    - metadata or data retrieval
+    - formatted response
+  transformation:
+    description: >
+      Adds structured tool interface and domain-specific grouping
+      over humanitarian datasets.
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: Humanitarian Data Exchange (HDX)"
+  ownership_note: >
+    Data provided by UN agencies, NGOs, and humanitarian partners via HDX.
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: dataset publishers on HDX
+  freshness_signal: dataset metadata timestamps
+
+quality:
+  completeness: high (humanitarian domain)
+  strengths:
+    - strong domain specialization (humanitarian data)
+    - structured access to displacement and crisis indicators
+    - rich metadata discovery tools
+  limitations:
+    - limited outside humanitarian domain
+    - heterogeneous dataset quality across providers
+
+risks:
+  hallucination:
+    level: low
+  schema_drift:
+    level: medium
+    description: multiple contributing data providers
+  stale_data:
+    level: medium
+    description: depends on dataset update frequency
+  interpretation_risk:
+    level: medium
+    description: humanitarian indicators require contextual understanding
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_inconsistency
+    - grounding_failure
+
+relationships:
+  upstream:
+    - HDX API
+  ecosystem:
+    archetype: domain_specific_enriched_wrapper
+    comparable_to:
+      - UNHCR MCP (refugee data)
+      - World Bank MCP (global indicators)
+      - Medical MCP (sector-focused aggregation)
+  interoperability:
+    standards:
+      - humanitarian data schemas
+      - UN/NGO dataset conventions
+
+security:
+  authentication_required: true
+  data_sensitivity: public humanitarian data
+  license: MIT 
+  deployment:
+    - local runtime
+    - Docker container
+
+performance:
+  response_mode: API-driven
+  latency: moderate (depends on dataset queries)
+  optimization:
+    - structured endpoints
+  scalability:
+    - stateless execution
+
+usage:
+  intended_users:
+    - humanitarian analysts
+    - NGOs
+    - researchers
+    - AI assistants
+  typical_use_cases:
+    - refugee and displacement analysis
+    - humanitarian needs assessment
+    - food security monitoring
+    - crisis and conflict analysis
+  not_recommended_for:
+    - non-humanitarian domains
+
+prompting:
+  recommended_patterns:
+    - specify location and sector clearly
+    - use metadata tools before querying data
+  anti_hallucination:
+    - rely on structured outputs
+    - validate dataset availability first
+
+development:
+  language: Python
+  runtime:
+    - Python 3.x
+  deployment:
+    - Dockerfile included
+  architecture:
+    - domain-grouped MCP tools
+  testing:
+    - test suite included
+
+classification:
+  archetype: validated_workflow_wrapper
+  domain: global_development
+  primary_mode: guided_query_workflow
+  capability_level: advanced
+provenance:
+  level: transformed
+  source_of_truth: World Bank Data360
+capabilities:
+  validation: true
+  caching: false
+  analytics: false
+  orchestration: true
+risks:
+  incident_tags:
+    - grounding_failure
+quality:
+  completeness: high
+  complexity: medium
+interfaces:
+  protocol: MCP
+  transport: [http, sse]
+usage:
+  typical_use_cases:
+    - development indicators
+    - country comparison
+relationships:
+  archetype_family: tier_4_ai_native_systems
+
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/dividor/hdx-mcp

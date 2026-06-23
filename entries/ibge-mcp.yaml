@@ -1,0 +1,206 @@
+id: com.github.sidneybissoli/ibge-br-mcp
+name: IBGE Brazil MCP Server
+description: >
+  MCP server providing structured access to Brazil’s official IBGE (Instituto
+  Brasileiro de Geografia e Estatística) data, enabling AI agents to query
+  geographic, demographic, economic, and statistical datasets including census,
+  SIDRA tables, population projections, and geographic meshes.
+
+owner:
+  organisation: Independent
+  maintainer: Sidney Bissoli
+  repository: https://github.com/SidneyBissoli/ibge-br-mcp
+
+status:
+  maturity: advanced
+  lifecycle: active
+  last_updated: 2026-06
+  version: ~1.9.x
+  completeness: comprehensive MCP with broad domain coverage and strong engineering
+
+data_source:
+  name: IBGE (Brazilian Institute of Geography and Statistics)
+  type: national statistical system
+  access:
+    protocol: REST
+    format: JSON
+    authentication: none required
+  coverage:
+    geography: Brazil (national, state, municipality)
+    domains:
+      - geography and administrative divisions
+      - population and census data
+      - economic indicators
+      - social indicators
+      - labor and surveys
+  sub_sources:
+    - SIDRA statistical tables
+    - Census datasets (1970–2022)
+    - population projections
+    - geographic meshes 【1-343cad】
+
+scope:
+  data_types:
+    - time series
+    - tabular data
+    - geographic data (GeoJSON, TopoJSON, SVG)
+  granularity:
+    - national → municipal
+  features:
+    - dataset discovery
+    - metadata inspection
+    - geographic exploration
+    - indicator comparison
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio
+  deployment:
+    - npm / Node.js runtime
+  tools:
+    count: ~23 【2-1e0304】
+    categories:
+      geography:
+        - ibge_estados
+        - ibge_municipios
+        - ibge_localidade
+        - ibge_geocodigo
+      statistics:
+        - ibge_sidra
+        - ibge_sidra_tabelas
+        - ibge_sidra_metadados
+      indicators:
+        - ibge_indicadores
+        - ibge_comparar
+      census:
+        - ibge_censo
+      demographics:
+        - ibge_populacao
+      geography_maps:
+        - ibge_malhas
+      auxiliary:
+        - ibge_noticias
+        - ibge_calendario 【1-343cad】
+
+capabilities:
+  filtering:
+    supported: true
+    parameters:
+      - geography (state, municipality)
+      - time period
+      - indicator variables
+  validation:
+    supported: strong
+    method: strict parameter validation
+  caching:
+    supported: true
+    type: TTL-based cache 【2-1e0304】
+  retry:
+    supported: true
+    mechanism: exponential backoff
+  testing:
+    coverage: ">97% core coverage"
+
+provenance:
+  level: transformed
+  source_of_truth: IBGE
+  data_pipeline:
+    - MCP request
+    - API query to IBGE/SIDRA
+    - validation and normalization
+    - cached response
+  transformation:
+    description: adds validation, caching, and standardized interface
+  storage:
+    - in-memory cache
+  attribution_required: true
+  citation: "Source: IBGE"
+
+freshness:
+  sync_mode: real-time + cache
+  update_dependency: IBGE releases
+  freshness_signal: implicit via metadata
+
+quality:
+  completeness: high
+  strengths:
+    - comprehensive IBGE coverage
+    - strong validation and error handling
+    - high test coverage
+    - unified geography + statistics
+  limitations:
+    - Brazil-only
+    - complex SIDRA usage
+
+risks:
+  hallucination:
+    level: low
+  schema_drift:
+    level: low
+  stale_data:
+    level: medium
+    description: cache TTL dependency
+  complexity:
+    level: medium
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_cache
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - IBGE APIs
+    - SIDRA
+  ecosystem:
+    archetype: enriched_wrapper
+    comparable_to:
+      - OECD MCP
+      - Census MCP
+      - World Bank MCP
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+
+performance:
+  response_mode: API + cache
+  latency: low
+  optimization:
+    - TTL caching
+    - retry logic
+
+usage:
+  intended_users:
+    - analysts focused on Brazil
+    - researchers
+    - AI assistants
+  typical_use_cases:
+    - census analysis
+    - municipal comparisons
+    - economic indicators
+    - geographic querying
+
+prompting:
+  recommended_patterns:
+    - specify geography explicitly
+    - use SIDRA tools for structured queries
+  anti_hallucination:
+    - rely on tool outputs
+    - validate via metadata
+
+development:
+  language: TypeScript
+  runtime: Node.js 18+
+  testing:
+    - automated tests included
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/SidneyBissoli/ibge-br-mcp

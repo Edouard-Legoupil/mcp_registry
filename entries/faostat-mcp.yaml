@@ -1,0 +1,269 @@
+id: io.github.berba-q/faostat-mcp
+name: FAOSTAT MCP Server
+description: >
+  MCP server exposing the full FAOSTAT API, enabling AI agents to query
+  United Nations FAO food and agriculture statistics — including production,
+  trade, food security, emissions, and nutrition — through natural language.
+
+owner:
+  organisation: Independent
+  maintainer: berba-q
+  repository: https://github.com/berba-q/faostat-mcp
+
+status:
+  maturity: advanced
+  lifecycle: active
+  last_updated: 2026-04 (~2 months ago commit) 
+  version: ~1.2.x
+  completeness: comprehensive MCP with full FAOSTAT API coverage
+
+data_source:
+  name: FAOSTAT (UN FAO)
+  type: global agricultural and food statistics system
+  access:
+    protocol: REST API
+    format: JSON
+    authentication:
+      required: true
+      methods:
+        - API token
+        - username/password (stored securely) 
+  endpoint:
+    base_url: FAOSTAT API
+  coverage:
+    geography: global (245 countries and territories)
+    domains:
+      - crop and livestock production
+      - food security and nutrition
+      - trade (imports/exports)
+      - greenhouse gas emissions
+      - fisheries and forestry
+      - prices and inputs 
+  datasets:
+    time_span: 1961 → present 
+    description: comprehensive FAO datasets
+
+scope:
+  data_types:
+    - time series
+    - tabular datasets
+    - rankings and aggregated indicators
+  granularity:
+    - country-level
+    - commodity-level
+    - sector-level
+  features:
+    - natural-language querying
+    - dataset discovery
+    - disambiguation of codes
+    - bulk data retrieval
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (Python runtime)
+  deployment:
+    - pip / uvx installation
+    - local Python execution
+  tools:
+    count: ~21 
+    categories:
+      data:
+        - retrieve datasets
+        - rankings and reports
+      metadata:
+        - dataset descriptions
+        - classifications
+      utilities:
+        - faostat_setup (authentication)
+        - faostat_search_codes (code disambiguation)
+  integrations:
+    supported_clients:
+      - Claude Desktop
+      - Cursor
+      - Windsurf
+      - Zed 
+
+capabilities:
+  pagination:
+    supported: yes (API-driven)
+  filtering:
+    supported: strong
+    parameters:
+      - country
+      - commodity
+      - year/time period
+      - domain (crop, trade, etc.)
+  validation:
+    supported: high
+    mechanisms:
+      - code disambiguation tools
+      - structured tool descriptions
+  caching:
+    supported: advanced
+    layers:
+      - in-memory (20 minutes)
+      - SQLite disk cache (24 hours)
+      - optional Redis cache (multi-user) 
+  retry:
+    supported: yes
+    mechanism: exponential backoff 
+  rate_limiting:
+    supported: yes (default 2 req/s) 
+
+provenance:
+  level: enriched_wrapper
+  source_of_truth: FAOSTAT (FAO)
+  data_pipeline:
+    - MCP request
+    - dataset discovery or code resolution
+    - FAOSTAT API query
+    - formatted response
+  transformation:
+    description: >
+      Adds caching, disambiguation, and structured tools on top of FAOSTAT,
+      enabling robust and accurate data retrieval.
+  storage:
+    - in-memory cache
+    - disk cache (SQLite)
+    - optional Redis
+  attribution_required: true
+  citation: "Source: FAOSTAT (FAO)"
+
+freshness:
+  sync_mode: real-time API + caching
+  update_dependency: FAO data updates
+  freshness_signal: dataset timestamps
+
+quality:
+  completeness: very high (global agriculture data)
+  strengths:
+    - full FAOSTAT API exposure
+    - rich domain coverage (food systems, trade, emissions)
+    - advanced caching architecture
+    - strong disambiguation for codes and dimensions
+  limitations:
+    - authentication required
+    - domain-specific (agriculture and food systems)
+
+risks:
+  hallucination:
+    level: low
+  schema_drift:
+    level: low
+  stale_data:
+    level: medium
+    description: cache layers may introduce short delays
+  complexity:
+    level: medium
+    description: FAOSTAT schema can be complex without guidance
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_cache
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - FAOSTAT API
+  ecosystem:
+    archetype: domain_specific_enriched_wrapper
+    comparable_to:
+      - World Bank MCP (development indicators)
+      - HDX MCP (humanitarian data)
+      - ECB MCP (economic subset)
+  interoperability:
+    standards:
+      - FAO statistical classifications
+      - international commodity codes
+
+security:
+  authentication_required: true
+  data_sensitivity: public statistical data
+  license: MIT 
+  deployment:
+    - local runtime
+
+performance:
+  response_mode: API + caching
+  latency: low-to-medium
+  optimization:
+    - multi-layer caching
+    - rate limiting
+    - retry logic
+  scalability:
+    - supports shared cache via Redis
+
+usage:
+  intended_users:
+    - agricultural economists
+    - food security analysts
+    - researchers
+    - AI assistants
+  typical_use_cases:
+    - crop production analysis
+    - trade and commodity flows
+    - food security indicators
+    - climate and emissions in agriculture
+  not_recommended_for:
+    - non-agriculture domains
+
+prompting:
+  recommended_patterns:
+    - specify commodity and geography
+    - clarify time period
+    - use code search/disambiguation tools first
+  anti_hallucination:
+    - rely on structured tool calls
+    - validate dataset codes before querying
+
+development:
+  language: Python
+  runtime:
+    - Python 3.10+
+  distribution:
+    - pip / uvx
+  architecture:
+    - MCP wrapper over FAOSTAT API
+    - layered caching system
+  testing:
+    - test suite included
+
+classification:
+  archetype: domain_specific_enriched_wrapper
+  domain: agriculture_food
+  primary_mode: data_retrieval
+  capability_level: high
+provenance:
+  level: transformed
+  source_of_truth: FAOSTAT
+capabilities:
+  validation: true
+  caching: true
+  analytics: false
+  orchestration: false
+risks:
+  incident_tags:
+    - stale_data
+quality:
+  completeness: high
+  complexity: medium
+interfaces:
+  protocol: MCP
+  transport: [stdio]
+usage:
+  typical_use_cases:
+    - crop production
+    - food security analysis
+relationships:
+  archetype_family: tier_3_domain_systems
+
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/berba-q/faostat-mcp

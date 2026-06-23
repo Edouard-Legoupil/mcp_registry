@@ -1,0 +1,22 @@
+mcp_tiers:
+
+  tier_1_basic_access:
+    includes:
+      - direct_wrapper
+      - thin_sdmx_wrapper
+
+  tier_2_usable_systems:
+    includes:
+      - enriched_wrapper
+      - focused_enriched_wrapper
+      - balanced_enriched_wrapper
+
+  tier_3_domain_systems:
+    includes:
+      - domain_specific_enriched_wrapper
+      - portal_wrapper
+
+  tier_4_ai_native_systems:
+    includes:
+      - analytical_intelligence_wrapper
+      - validated_workflow_wrapper

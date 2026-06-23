@@ -1,0 +1,150 @@
+id: example/minimal-mcp
+name: Minimal MCP Example
+description: >
+  Basic MCP server providing access to essential statistical data for AI agents.
+
+owner:
+  organisation: Example Organization
+  maintainer: Data Team
+  repository: https://github.com/example/minimal-mcp
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-06-23
+  version: 1.0.0
+
+data_source:
+  name: Example Data API
+  type: statistical database
+  access:
+    protocol: REST
+    format: JSON
+    authentication: none
+  endpoint:
+    base_url: https://api.example.org/data
+  coverage:
+    geography: global
+    indicators: 50+
+    domains:
+      - population
+      - economic
+
+scope:
+  disaggregation:
+    - country
+    - year
+  unit_types: mixed
+
+interface:
+  protocol: MCP
+  output_formats:
+    - JSON
+  tools:
+    count: 3
+    categories:
+      - search
+      - data retrieval
+
+capabilities:
+  pagination:
+    supported: true
+    max_rows: 100
+  validation:
+    supported: true
+  filtering:
+    supported: true
+    parameters:
+      - country
+      - year
+  caching:
+    supported: false
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: Example Data API
+  data_pipeline:
+    - step: MCP request
+    - step: API call
+    - step: response formatting
+  transformation:
+    description: minimal transformation, direct API wrapper
+  storage: stateless
+  attribution_required: true
+  citation: "Source: Example Organization Data API"
+
+freshness:
+  sync_mode: real-time
+  update_dependency: upstream API updates
+  freshness_signal: implicit
+
+quality:
+  completeness: medium
+  strengths:
+    - simple and reliable
+    - broad coverage
+  limitations:
+    - limited advanced features
+    - basic error handling
+
+risks:
+  hallucination:
+    level: medium
+    description: AI may misinterpret missing data
+    mitigation:
+      - clear error messages
+      - data availability flags
+  truncation:
+    level: low
+    description: pagination handles large results
+  schema_drift:
+    level: low
+    description: stable upstream API
+  stale_data:
+    level: medium
+    mitigation:
+      - depends on upstream freshness
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+
+relationships:
+  upstream:
+    - Example Data API
+  ecosystem:
+    archetype: direct_wrapper
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  licensing: MIT
+
+performance:
+  response_mode: API passthrough
+  latency: dependent on upstream
+  constraints:
+    - rate limited by upstream API
+  scaling: depends on deployment
+
+usage:
+  intended_users:
+    - AI assistants
+    - developers
+  typical_use_cases:
+    - quick data lookup
+    - simple analysis
+  not_recommended_for:
+    - complex ETL pipelines
+
+prompting:
+  recommended_patterns:
+    - specify country and year explicitly
+    - check data availability first
+  anti_hallucination:
+    - verify outputs against source
+    - prefer structured queries

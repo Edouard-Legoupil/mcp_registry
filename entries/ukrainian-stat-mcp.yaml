@@ -1,0 +1,242 @@
+id: com.github.vladyslavmykhailyshyn/ukrainian-stats-mcp-server
+name: Ukrainian Statistics MCP Server
+description: >
+  MCP server providing structured access to official Ukrainian statistical data
+  from the State Statistics Service of Ukraine (stat.gov.ua), enabling AI agents
+  to query national datasets including demographics, energy, trade, and other
+  economic indicators via the SDMX API.
+
+owner:
+  organisation: Independent
+  maintainer: Vladyslav Mykhailyshyn
+  repository: https://github.com/VladyslavMykhailyshyn/ukrainian-stats-mcp-server
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2025-11 (~7 months ago commit)
+  version: not explicitly versioned
+  completeness: moderate MCP with core SDMX capabilities and metadata exploration
+
+data_source:
+  name: State Statistics Service of Ukraine (stat.gov.ua)
+  type: national statistical system
+  access:
+    protocol: SDMX API v3
+    format: XML (converted to JSON)
+    authentication: none required
+  endpoint:
+    base_url: stat.gov.ua SDMX API
+  coverage:
+    geography: Ukraine
+    domains:
+      - demographics
+      - energy
+      - trade
+      - economic indicators
+      - social statistics
+  standards:
+    - SDMX
+
+scope:
+  data_types:
+    - time series
+    - tabular statistical data
+    - metadata (dataflows, codelists)
+  granularity:
+    - national
+    - sector-based
+  features:
+    - flexible querying
+    - metadata exploration
+    - bilingual support (Ukrainian/English)
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (Node.js runtime)
+    - optional web endpoint (Netlify functions)
+  deployment:
+    - npm global install
+    - local Node.js execution
+  tools:
+    description: >
+      SDMX-based tools covering dataset discovery, metadata exploration,
+      and data retrieval (dataflows, structures, and codelists access).
+
+capabilities:
+  pagination:
+    supported: API-driven
+  filtering:
+    supported: strong
+    parameters:
+      - dataset identifiers
+      - dimensions
+      - time periods
+  validation:
+    supported: moderate
+  metadata:
+    supported: strong
+    description:
+      - dataflows
+      - structural metadata
+      - codelists
+  transformation:
+    supported: yes
+    description: XML → JSON conversion for easier use
+  multilingual:
+    supported: yes
+    languages:
+      - Ukrainian
+      - English
+
+provenance:
+  level: enriched_wrapper
+  source_of_truth: Ukrainian State Statistics Service
+  data_pipeline:
+    - MCP request
+    - SDMX query
+    - XML response
+    - JSON transformation
+    - structured output
+  transformation:
+    description: adds JSON conversion and structured querying over SDMX data
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: State Statistics Service of Ukraine"
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: Ukrainian statistical releases
+  freshness_signal: dataset timestamps
+
+quality:
+  completeness: medium (national coverage)
+  strengths:
+    - direct access to official Ukrainian statistics
+    - SDMX-compliant structure
+    - strong metadata exploration capabilities
+    - bilingual support
+  limitations:
+    - limited tooling compared to larger MCPs
+    - narrower geographic scope
+    - depends on SDMX schema understanding
+
+risks:
+  hallucination:
+    level: low
+  schema_drift:
+    level: low
+    description: SDMX stable structure
+  stale_data:
+    level: low
+  usability_risk:
+    level: medium
+    description: SDMX complexity for advanced queries
+  ecosystem_maturity:
+    level: medium
+    description: smaller project with fewer updates
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - schema_drift
+    - grounding_failure
+    - data_availability
+
+relationships:
+  upstream:
+    - Ukrainian SDMX API
+  ecosystem:
+    archetype: national_sdmx_wrapper
+    comparable_to:
+      - ECB MCP (SDMX-based macro data)
+      - IMF MCP (SDMX global)
+      - IBGE MCP (national statistics, richer tooling)
+  interoperability:
+    standards:
+      - SDMX
+
+security:
+  authentication_required: false
+  data_sensitivity: public government statistics
+  license: MIT
+  deployment:
+    - local execution
+    - optional web deployment
+
+performance:
+  response_mode: API-driven with transformation
+  latency: low-to-medium
+  optimization:
+    - lightweight transformation pipeline
+  scalability:
+    - stateless
+
+usage:
+  intended_users:
+    - analysts focused on Ukraine
+    - researchers
+    - AI assistants
+  typical_use_cases:
+    - economic analysis of Ukraine
+    - demographic studies
+    - sectoral statistics queries
+  not_recommended_for:
+    - global analysis outside Ukraine
+
+prompting:
+  recommended_patterns:
+    - specify dataset and dimensions explicitly
+    - explore metadata before querying
+  anti_hallucination:
+    - rely on SDMX-driven outputs
+    - verify dataset structure via metadata tools
+
+development:
+  language: TypeScript / Node.js
+  runtime:
+    - Node.js 18+
+  distribution:
+    - npm package
+  architecture:
+    - SDMX wrapper
+    - XML-to-JSON transformation
+  testing:
+    - examples and test scripts included
+
+classification:
+  archetype: thin_sdmx_wrapper
+  domain: national_statistics
+  primary_mode: data_retrieval
+  capability_level: medium
+provenance:
+  level: direct_wrapper
+  source_of_truth: Ukrainian SDMX API
+capabilities:
+  validation: false
+  caching: false
+  analytics: false
+  orchestration: false
+risks:
+  incident_tags:
+    - schema_drift
+quality:
+  completeness: medium
+  complexity: medium
+interfaces:
+  protocol: MCP
+  transport: [stdio]
+usage:
+  typical_use_cases:
+    - Ukrainian statistics
+relationships:
+  archetype_family: tier_1_basic_access
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/VladyslavMykhailyshyn/ukrainian-stats-mcp-server

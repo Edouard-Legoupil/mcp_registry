@@ -1,0 +1,217 @@
+id: fr.gouv.data/datagouv-mcp
+name: data.gouv.fr MCP Server
+description: >
+  Official MCP server for France’s national open data platform (data.gouv.fr),
+  enabling AI assistants to search, explore, and analyze public datasets
+  through conversational queries.
+
+owner:
+  organisation: Etalab / data.gouv.fr
+  maintainer: datagouv
+  repository: https://github.com/datagouv/datagouv-mcp
+
+status:
+  maturity: production
+  lifecycle: active
+  last_updated: 2026-06 (~3 days ago release) 
+  version: ~0.2.x
+  completeness: full MCP server with hosted endpoint and wide client integrations
+
+data_source:
+  name: data.gouv.fr (French Open Data Platform)
+  type: national open data portal
+  access:
+    protocol: REST APIs
+    format: JSON
+    authentication: none required (public datasets)
+  endpoint:
+    base_url: https://www.data.gouv.fr
+  coverage:
+    geography: France (national, regional, local)
+    domains:
+      - demographics
+      - economy
+      - environment
+      - transportation
+      - housing
+      - public services
+  datasets:
+    description: thousands of datasets managed by government and partners
+
+scope:
+  data_types:
+    - tabular datasets
+    - time series
+    - geospatial datasets
+    - metadata and catalogs
+  granularity:
+    - national → local (communes, regions)
+  features:
+    - dataset discovery
+    - metadata exploration
+    - dataset querying (via APIs where available)
+
+interface:
+  protocol: MCP
+  transport:
+    - HTTP streaming (hosted endpoint)
+    - stdio (local server)
+  deployment:
+    - hosted public endpoint
+    - self-hosted Python server
+  endpoint:
+    public: https://mcp.data.gouv.fr/mcp 
+  tools:
+    categories:
+      - dataset search
+      - metadata retrieval
+      - dataset exploration
+  integrations:
+    supported_clients:
+      - ChatGPT
+      - Claude Desktop
+      - Cursor
+      - Gemini
+      - VS Code Copilot 
+
+capabilities:
+  pagination:
+    supported: yes
+  filtering:
+    supported: true
+    parameters:
+      - keywords
+      - dataset metadata fields
+      - update date (recent additions) 
+  validation:
+    supported: moderate (API-driven)
+  caching:
+    supported: not explicit
+  discovery:
+    supported: strong
+    description: conversational search across datasets
+  hosting:
+    supported: public MCP endpoint available with no restrictions 
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: data.gouv.fr platform
+  data_pipeline:
+    - MCP request
+    - query data.gouv.fr APIs
+    - return structured dataset metadata/results
+  transformation:
+    minimal (search + formatting layer)
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: data.gouv.fr"
+  ownership_note: >
+    Data originates from multiple French public institutions and partners.
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: dataset publishers on data.gouv.fr
+  freshness_signal: dataset metadata (last updated)
+
+quality:
+  completeness: high (broad open data coverage)
+  strengths:
+    - official government-backed platform
+    - large dataset catalog
+    - hosted MCP endpoint (zero install)
+    - strong multi-client integration
+  limitations:
+    - heterogeneous dataset formats
+    - limited direct data querying (often metadata-first)
+
+risks:
+  hallucination:
+    level: low
+  inconsistency:
+    level: medium
+    description: datasets from multiple providers with varying quality
+  schema_drift:
+    level: medium
+    description: heterogeneous schemas across datasets
+  stale_data:
+    level: low
+    description: depends on publisher updates
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+    - feedback form (Tally) 
+  suggested_tags:
+    - stale_data
+    - schema_inconsistency
+    - grounding_failure
+
+relationships:
+  upstream:
+    - data.gouv.fr APIs
+  ecosystem:
+    archetype: portal_wrapper
+    comparable_to:
+      - World Bank MCP
+      - OECD MCP (but less enriched)
+      - Census MCP (but lighter)
+  interoperability:
+    standards:
+      - open data catalog conventions
+      - dataset metadata schemas
+
+security:
+  authentication_required: false
+  data_sensitivity: public open data
+  license: open-source (MIT) 
+  deployment:
+    - hosted service
+    - local Python execution
+
+performance:
+  response_mode: API-driven
+  latency: low-to-medium
+  optimization:
+    - hosted infrastructure
+  scalability:
+    - high (public endpoint)
+
+usage:
+  intended_users:
+    - AI assistants
+    - data analysts
+    - developers exploring French public data
+  typical_use_cases:
+    - dataset discovery
+    - public policy analysis
+    - local/regional data queries
+  not_recommended_for:
+    - heavy analytical computation (requires downstream tools)
+
+prompting:
+  recommended_patterns:
+    - query by topic (e.g. housing, population)
+    - request latest datasets
+    - specify geography (city, region)
+  anti_hallucination:
+    - rely on dataset metadata
+    - verify dataset source and update date
+
+development:
+  language: Python
+  runtime:
+    - Python 3.x
+  deployment:
+    - Dockerfile provided
+    - hosted endpoint available
+  architecture:
+    - API wrapper + MCP interface
+  testing:
+    - test suite included
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/datagouv/datagouv-mcp

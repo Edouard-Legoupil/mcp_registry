@@ -1,0 +1,15 @@
+primary_modes:
+  data_retrieval:
+    description: Direct querying of structured datasets
+
+  catalog_discovery:
+    description: Finding datasets and metadata first
+
+  analytical_computation:
+    description: Derived indicators or computations
+
+  guided_query_workflow:
+    description: Enforced query sequence (search → validate → fetch)
+
+  intelligence_generation:
+    description: Producing higher-level insights or analysis

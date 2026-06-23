@@ -1,0 +1,169 @@
+id: org.tryolabs/unicef-datawarehouse-mcp
+name: UNICEF Data Warehouse MCP (Tryolabs)
+description: >
+  Emerging MCP server implementation intended to expose UNICEF Data Warehouse
+  statistics through a standardized MCP interface. Currently structured as a
+  project template with development tooling, with MCP-specific data access
+  logic not yet fully implemented.
+
+owner:
+  organisation: Tryolabs
+  repository: https://github.com/tryolabs/unicef-datawarehouse-mcp
+  contributors:
+    - fede-bello
+  contact: https://github.com/tryolabs
+
+status:
+  maturity: experimental
+  lifecycle: active (initial commit stage)
+  last_updated: 2026-06-23
+  version: 0.0.1 (inferred)
+  completeness: >
+    Repository currently provides development framework and tooling but does not yet
+    expose a fully implemented MCP server.
+
+data_source:
+  name: UNICEF Data Warehouse (intended)
+  type: statistical database
+  access:
+    protocol: not yet implemented (expected SDMX or REST)
+    authentication: unknown
+  endpoint:
+    base_url: not defined
+  coverage:
+    geography: expected global
+    indicators: expected UNICEF indicator catalog
+  documentation: https://data.unicef.org/
+
+scope:
+  domains: not yet defined
+  disaggregation: not yet defined
+  notes: >
+    Scope expected to mirror UNICEF Data Warehouse, but no concrete implementation
+    exposed in current repository state.
+
+interface:
+  protocol: MCP (intended)
+  implementation_status: not yet implemented
+  transport: not defined
+  tools:
+    count: 0 (no MCP tools implemented yet)
+  output_formats: not defined
+
+capabilities:
+  pagination:
+    supported: unknown
+  validation:
+    supported: unknown
+  filtering:
+    supported: unknown
+  caching:
+    supported: unknown
+  error_handling:
+    supported: unknown
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: UNICEF Data Warehouse (expected)
+  data_pipeline:
+    description: not yet implemented
+  transformation:
+    description: not implemented
+  storage: unknown
+  attribution_required: expected
+  verification:
+    method: not defined
+  ownership_note: >
+    Intended to expose UNICEF data; implementation owned by Tryolabs.
+
+freshness:
+  sync_mode: unknown
+  update_dependency: upstream UNICEF systems (expected)
+
+quality:
+  completeness: low (implementation not present)
+  strengths:
+    - clean project structure
+    - strong development tooling
+  limitations:
+    - no MCP server logic yet
+    - no data access layer implemented
+
+risks:
+  hallucination:
+    level: high (no grounding layer implemented yet)
+    description: >
+      Without a functional data access layer, any derived outputs would rely on
+      external assumptions rather than grounded data.
+  truncation:
+    level: unknown
+  schema_drift:
+    level: unknown
+  stale_data:
+    level: unknown
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  available_docs:
+    - CONTRIBUTING.md
+  tags_supported: []
+
+relationships:
+  upstream:
+    - UNICEF Data Warehouse (intended)
+  dependencies:
+    - Python environment (Poetry)
+    - Ruff (linting)
+    - pytest (testing)
+  duplicates_known:
+    - io.github.jpazvd/unicefstats-mcp (fully implemented MCP)
+  ecosystem_role:
+    - potential alternative implementation
+    - currently developmental scaffold
+
+security:
+  authentication_required: not defined
+  data_sensitivity: public (expected)
+  devops_features:
+    - dependabot
+    - pre-commit hooks
+    - linting and formatting
+    - CI pipelines
+
+performance:
+  runtime: not applicable
+  scaling: not applicable
+
+usage:
+  intended_users:
+    - developers building MCP servers
+    - teams bootstrapping MCP projects
+  not_recommended_for:
+    - production data access
+    - AI agent integration (until implemented)
+  typical_use_cases:
+    - project scaffolding
+    - development environment setup
+
+prompting:
+  recommended_patterns: []
+  anti_hallucination: []
+
+development:
+  environment:
+    - Python (managed via pyenv + Poetry)
+  tooling:
+    - Ruff (linting/formatting)
+    - GitHub Actions (CI checks)
+    - pre-commit hooks
+    - Dependabot dependency updates
+  project_bootstrap:
+    command: "sh init.sh <project_name> <python_version>"
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/tryolabs/unicef-datawarehouse-mcp
+  maintained_by: MCP Registry contributors

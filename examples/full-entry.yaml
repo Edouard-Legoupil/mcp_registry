@@ -1,0 +1,181 @@
+id: example/full-mcp
+name: Example MCP
+description: >
+  MCP server providing structured access to statistical indicators via a standardized
+  interface for AI agents and developer applications.
+
+owner:
+  organisation: Example Organization
+  maintainer: Data Platform Team
+  repository: https://github.com/example/full-mcp
+  contact: data@example.org
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-06-01
+  version: 1.2.0
+
+data_source:
+  name: Example Statistical Database
+  type: API
+  access:
+    protocol: REST
+    format: JSON
+    authentication: none
+  endpoint:
+    base_url: https://api.example.org/data
+  coverage:
+    geography: global
+    indicators: 250+
+    domains:
+      - population
+      - health
+      - education
+      - economic
+  documentation: https://docs.example.org/api
+
+scope:
+  disaggregation:
+    - sex
+    - age_group
+    - geography
+  unit_types: mixed (percentages, counts, rates)
+
+interface:
+  protocol: MCP
+  output_formats:
+    - json_compact
+    - json_full
+  tools:
+    count: 3
+    categories:
+      - search
+      - metadata
+      - data retrieval
+
+capabilities:
+  pagination:
+    supported: true
+    max_rows: 500
+    metadata:
+      - total_rows_available
+      - rows_returned
+  validation:
+    supported: true
+    enforced:
+      - country codes
+      - indicator codes
+  filtering:
+    supported: true
+    parameters:
+      - country
+      - year
+      - indicator
+  caching:
+    supported: true
+
+provenance:
+  level: transformed
+  source_of_truth: Example Statistical Database
+  data_pipeline:
+    - step: raw ingestion
+    - step: transformation
+    - step: aggregation
+  transformation:
+    description: normalize schema and harmonize codes
+  storage: no persistent storage (stateless query)
+  attribution_required: true
+  citation: "Source: Example Organization, Example DB"
+  ownership_note: Data owned by Example Organization
+
+freshness:
+  sync_mode: dynamic
+  update_dependency: upstream API updates
+  freshness_signal: exposed_in_metadata
+
+quality:
+  completeness: high
+  strengths:
+    - comprehensive indicator coverage
+    - regular updates
+  limitations:
+    - missing values for small countries
+    - delayed updates during reporting cycles
+
+risks:
+  hallucination:
+    level: medium
+    description: AI may misinterpret complex queries
+    mitigation:
+      - strict parameter validation
+      - metadata grounding
+  truncation:
+    level: medium
+    description: results limited to 500 rows
+    mitigation:
+      - rows_truncated flag
+      - guidance to refine queries
+  schema_drift:
+    level: low
+    description: stable upstream API
+  stale_data:
+    level: low
+    mitigation:
+      - freshness metadata exposed
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+    - truncation
+
+relationships:
+  upstream:
+    - Example Statistical Database API
+  ecosystem:
+    archetype: direct_wrapper
+    interoperability:
+      standards:
+        - SDMX
+        - ISO3 country codes
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  licensing: MIT
+
+performance:
+  response_mode: API-driven
+  latency: average 250ms
+  constraints:
+    - rate limited to 100 requests/minute
+  scaling: auto-scale serverless backend
+
+usage:
+  intended_users:
+    - AI assistants
+    - data analysts
+    - developers
+  typical_use_cases:
+    - quick indicator lookup
+    - country comparison
+    - exploratory analysis
+  not_recommended_for:
+    - production systems
+
+prompting:
+  recommended_patterns:
+    - "Always specify country and year when querying data"
+    - "Verify indicator definitions before aggregation"
+  anti_hallucination:
+    - "If no data is returned, explicitly state uncertainty"
+
+registry_metadata:
+  entry_created: 2026-06-01
+  entry_updated: 2026-06-23
+  maintained_by: Example Organization

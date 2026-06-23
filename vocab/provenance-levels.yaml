@@ -1,0 +1,13 @@
+provenance_levels:
+
+  raw_source:
+    description: Direct access to original data
+
+  direct_wrapper:
+    description: Thin API wrapper with minimal transformation
+
+  transformed:
+    description: Data cleaned, normalized, or partially processed
+
+  aggregated:
+    description: Data combined across multiple sources

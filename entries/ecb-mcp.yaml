@@ -1,0 +1,252 @@
+id: com.github.scka-de/ecb-mcp
+name: ECB MCP Server
+description: >
+  MCP server providing AI-friendly access to European Central Bank (ECB)
+  statistical data, enabling natural-language queries for exchange rates,
+  interest rates, yield curves, inflation, money supply, and 100+ datasets
+  via the ECB SDMX API.
+
+
+
+owner:
+  organisation: Independent
+  maintainer: scka-de
+  repository: https://github.com/scka-de/ecb-mcp
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-03 (~3 months ago commit)
+  version: ~0.1.x
+  completeness: minimal but targeted MCP implementation (core ECB datasets)
+
+data_source:
+  name: European Central Bank (ECB)
+  type: macroeconomic statistical system
+  access:
+    protocol: SDMX API
+    format: SDMX-JSON
+    authentication: none required
+  endpoint:
+    base_url: ECB SDMX API
+  coverage:
+    geography: Eurozone (and global currency reference rates)
+    domains:
+      - exchange rates (40+ currencies)
+      - monetary policy rates
+      - yield curves
+      - inflation (HICP)
+      - money supply (M1, M2, M3)
+      - financial and banking statistics
+  datasets:
+    count: 100+ datasets
+  standards:
+    - SDMX
+
+scope:
+  data_types:
+    - time series
+    - macroeconomic indicators
+  granularity:
+    - euro area
+    - country-level (for some datasets)
+  features:
+    - natural-language query translation to SDMX
+    - dataset discovery
+    - currency conversion
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (Node.js runtime)
+  deployment:
+    - npx package (no configuration required)
+  tools:
+    count: 8
+    list:
+      - get_exchange_rates
+      - get_interest_rates
+      - get_yield_curve
+      - get_inflation
+      - get_money_supply
+      - convert_currency
+      - search_datasets
+      - explain_dataset
+
+capabilities:
+  pagination:
+    supported: implicit (API-driven)
+  filtering:
+    supported: strong
+    parameters:
+      - time ranges
+      - countries
+      - indicators
+  validation:
+    supported: moderate
+    method:
+      - input validation safeguards
+  caching:
+    supported: not explicit
+  translation_layer:
+    supported: true
+    description: converts natural language into SDMX queries
+  dataset_discovery:
+    supported: yes
+  conversion:
+    supported: yes (currency conversion tool)
+
+provenance:
+  level: enriched_wrapper
+  source_of_truth: ECB statistical system
+  data_pipeline:
+    - MCP request
+    - natural-language parsing
+    - SDMX query generation
+    - ECB API request
+    - formatted response
+  transformation:
+    description: >
+      Adds a natural-language interface and dataset discovery layer
+      on top of ECB SDMX API.
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: European Central Bank (ECB)"
+
+freshness:
+  sync_mode: real-time API queries
+  update_dependency: ECB data releases
+  freshness_signal: implicit via time series
+
+quality:
+  completeness: medium (focused subset exposed via tools)
+  strengths:
+    - simple and zero-config setup
+    - natural-language abstraction of SDMX
+    - coverage of key macroeconomic indicators
+  limitations:
+    - smaller toolset than broader MCPs
+    - limited metadata enrichment
+    - requires understanding of macroeconomic context
+
+risks:
+  hallucination:
+    level: low
+    description: grounded in official datasets
+  schema_drift:
+    level: low
+    description: SDMX stable structure
+  stale_data:
+    level: low
+  usability_risk:
+    level: low
+  scope_limit:
+    level: medium
+    description: limited to ECB macroeconomic domain
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - ECB SDMX API
+  ecosystem:
+    archetype: focused_enriched_wrapper
+    comparable_to:
+      - IMF MCP (broader SDMX)
+      - OECD MCP (more features and UX)
+      - Eurostat MCP (multi-domain EU data)
+  interoperability:
+    standards:
+      - SDMX
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  license: MIT
+  deployment:
+    - local Node.js runtime
+
+performance:
+  response_mode: API-driven
+  latency: low
+  optimization:
+    - simple request pipeline
+  scalability:
+    - stateless execution
+
+usage:
+  intended_users:
+    - economists
+    - analysts
+    - AI assistants
+  typical_use_cases:
+    - currency exchange queries
+    - interest rate tracking
+    - inflation analysis
+    - macroeconomic trend analysis
+  not_recommended_for:
+    - non-economic datasets
+    - cross-domain analysis
+
+prompting:
+  recommended_patterns:
+    - ask direct economic questions (e.g., rates, inflation)
+    - specify time ranges and countries
+  anti_hallucination:
+    - rely on tool outputs
+    - use dataset explanation tool for complex queries
+
+development:
+  language: TypeScript
+  runtime:
+    - Node.js
+  distribution:
+    - npm / npx
+  architecture:
+    - lightweight MCP wrapper
+    - natural-language → SDMX translation
+  testing:
+    - test suite included
+
+classification:
+  archetype: focused_enriched_wrapper
+  domain: macroeconomic
+  primary_mode: data_retrieval
+  capability_level: medium
+provenance:
+  level: transformed
+  source_of_truth: ECB SDMX API
+capabilities:
+  validation: true
+  caching: false
+  analytics: false
+  orchestration: false
+risks:
+  incident_tags:
+    - stale_data
+quality:
+  completeness: medium
+  complexity: low
+interfaces:
+  protocol: MCP
+  transport: [stdio]
+usage:
+  typical_use_cases:
+    - exchange rate queries
+    - inflation monitoring
+relationships:
+  archetype_family: tier_2_usable_systems
+
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/scka-de/ecb-mcp

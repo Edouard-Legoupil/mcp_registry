@@ -1,0 +1,217 @@
+id: io.github.jpazvd/unicefstats-mcp
+name: UNICEF Statistics MCP
+description: >
+  MCP server providing AI-friendly access to UNICEF child development statistics,
+  covering 790+ indicators across 200+ countries with rich disaggregation.
+
+owner:
+  organisation: UNICEF (data owner)
+  maintainer: Joao Pedro Azevedo
+  github: https://github.com/jpazvd/unicefstats-mcp
+  contact: https://github.com/jpazvd
+
+status:
+  maturity: experimental
+  lifecycle: active
+  endorsement: not officially endorsed by UNICEF
+  last_updated: 2026-06
+  version: dynamic (see CHANGELOG.md)
+
+data_source:
+  name: UNICEF Data Warehouse
+  type: statistical database
+  access:
+    protocol: SDMX REST API
+    format: SDMX-JSON
+    authentication: not required
+  endpoint:
+    base_url: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest
+  coverage:
+    geography: 200+ countries and aggregates
+    indicators: 790+
+    domains:
+      - child mortality
+      - nutrition
+      - education
+      - child protection
+      - WASH
+      - HIV/AIDS
+      - immunization
+      - early childhood development
+  standards:
+    - SDMX
+  documentation: https://data.unicef.org/
+
+scope:
+  disaggregation:
+    - sex
+    - age
+    - wealth quintile
+    - residence
+  sdg_alignment: partial (broader than SDGs)
+  unit_types: mixed (rates, counts, percentages)
+
+interface:
+  protocol: MCP
+  output_formats:
+    - JSON (compact)
+    - JSON (full)
+  tools:
+    count: 7-9
+    categories:
+      - search
+      - metadata
+      - data retrieval
+      - code generation
+      - identity lookup
+  prompt_patterns:
+    - compare_indicators
+  interaction_mode: conversational queries via AI tools
+
+capabilities:
+  pagination:
+    supported: true
+    max_rows: 500
+    metadata:
+      - total_rows_available
+      - rows_returned
+      - rows_truncated 
+  validation:
+    supported: true
+    enforced:
+      - ISO3 country codes
+      - disaggregation parameters (sex, wealth, residence) 
+  filtering:
+    supported: true
+  caching:
+    delegated_to: unicefdata package 
+  error_handling:
+    features:
+      - structured error messages
+      - guidance tips for recovery 
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: UNICEF Data Warehouse
+  data_pipeline:
+    - step: user query via MCP
+    - step: MCP calls unicefdata Python package
+    - step: unicefdata queries UNICEF SDMX API
+    - step: results returned as JSON
+  transformation:
+    description: thin wrapper over existing API and unicefdata library
+  storage: no independent data store (stateless wrapper)
+  attribution_required: true
+  verification:
+    requirement: verify results against UNICEF Data Warehouse before citation 
+    url: https://data.unicef.org/
+  ownership_note: >
+    Data owned by UNICEF; MCP implementation is third-party.
+
+freshness:
+  sync_mode: real-time via API
+  update_dependency: upstream SDMX updates
+  freshness_signal: implicit (not explicitly exposed)
+
+quality:
+  completeness: high (broad global coverage)
+  strengths:
+    - rich disaggregation
+    - wide domain coverage
+    - standardized SDMX backend
+  limitations:
+    - depends on upstream availability
+    - not all indicators updated uniformly
+    - requires verification before publication 
+
+risks:
+  hallucination:
+    level: medium
+    description: AI may misinterpret or fabricate if queries are incomplete
+    mitigation:
+      - structured prompts
+      - explicit limitations documentation 
+  truncation:
+    level: medium
+    description: results limited to 500 rows
+    mitigation:
+      - rows_truncated flag
+      - suggestion to refine queries 
+  schema_drift:
+    level: low
+    description: SDMX provides stable schema
+  stale_data:
+    level: dependent_on_upstream
+    mitigation:
+      - direct API access reduces caching lag
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  documentation:
+    - PROVENANCE.md
+    - LIMITATIONS section
+  suggested_tags:
+    - stale_data
+    - truncation
+    - grounding_failure
+    - schema_drift
+
+relationships:
+  upstream:
+    - UNICEF SDMX API
+  dependencies:
+    - unicefdata Python package 
+  ecosystem:
+    parallels:
+      - world bank mcp
+      - oecd mcp
+      - imf mcp
+  duplicates_known:
+    - unicef-datawarehouse-mcp
+    - other third-party wrappers 
+  interoperability:
+    standards:
+      - SDMX
+      - ISO3 country codes
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  licensing: MIT (code)
+  warnings:
+    - third-party aggregators not controlled by maintainer 
+
+performance:
+  response_mode: API-driven
+  constraints:
+    - limited row return
+  scaling: depends on upstream API and local deployment
+
+usage:
+  intended_users:
+    - AI assistants (Copilot, Claude, etc.)
+    - analysts doing exploratory queries
+  not_recommended_for:
+    - large-scale ETL
+    - reproducible pipelines (use unicefdata instead) 
+  typical_use_cases:
+    - quick indicator lookup
+    - cross-country comparison
+    - conversational analysis
+
+prompting:
+  recommended_patterns:
+    - specify country and year explicitly
+    - use indicator search before retrieval
+    - refine queries to avoid truncation
+  anti_hallucination:
+    - verify outputs against official UNICEF sources
+    - prefer structured queries over free text
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/jpazvd/unicefstats-mcp
+  maintained_by: MCP Registry contributors

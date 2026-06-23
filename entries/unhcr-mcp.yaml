@@ -1,0 +1,213 @@
+id: com.github.rvibek/mcp_unhcr
+name: UNHCR Population Data MCP Server
+description: >
+  MCP server providing access to UNHCR population data, enabling AI agents
+  to query refugee statistics by country of origin, host country, and year.
+
+owner:
+  organisation: Independent (UNHCR data source)
+  maintainer: rvibek
+  repository: https://github.com/rvibek/mcp_unhcr
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-06
+  version: not explicitly versioned
+  completeness: functional MCP server with defined tools and API integration
+
+data_source:
+  name: UNHCR Population API
+  type: API
+  access:
+    protocol: REST
+    format: JSON
+    authentication: none required
+  endpoint:
+    base_url: https://api.unhcr.org/population/v1/population/
+  coverage:
+    geography: global (country-level, origin/asylum)
+    domains:
+      - refugee population
+      - asylum statistics
+      - displacement trends
+    dimensions:
+      - country_of_origin (COO)
+      - country_of_asylum (COA)
+      - year
+  standards:
+    - ISO3 country codes
+
+scope:
+  indicators: refugee population metrics (counts, flows, aggregates)
+  granularity: country-level annual data
+  disaggregation:
+    - origin country
+    - asylum country
+    - year
+  derived_views:
+    - global totals
+    - country profiles
+
+interface:
+  protocol: MCP
+  transport: local server (Python app)
+  deployment:
+    - local (python app.py)
+    - Smithery.ai hosting
+  tools:
+    - name: get_population_data
+      description: raw data retrieval with filters (COO, COA, year)
+    - name: get_refugee_count
+      description: refugee count for a country of origin
+    - name: get_asylum_stats
+      description: asylum statistics for a host country
+  resources:
+    - name: unhcr://countries
+      description: ISO country list
+    - name: unhcr://stats/{year}
+      description: global statistics for a given year
+    - name: unhcr://country/{country_code}
+      description: country-level profile (origin + asylum)
+
+capabilities:
+  pagination:
+    supported: implicit (handled via API queries)
+  filtering:
+    supported: true
+    parameters:
+      - coo (country of origin)
+      - coa (country of asylum)
+      - year
+  validation:
+    enforced: partial (ISO3 codes expected)
+  caching:
+    supported: not explicit
+  error_handling:
+    behavior: API-driven responses (not strongly structured)
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: UNHCR Population API
+  data_pipeline:
+    - step: MCP tool call
+    - step: HTTP request to UNHCR API
+    - step: JSON response passed to agent
+  transformation:
+    minimal (thin wrapper over API endpoints)
+  storage: stateless
+  attribution_required: true
+  citation: "Source: UNHCR Population Data API"
+  verification:
+    method: cross-check with UNHCR data portal
+    url: https://api.unhcr.org/
+  ownership_note: >
+    Data is owned and published by UNHCR; MCP implementation is third-party.
+
+freshness:
+  sync_mode: real-time API query
+  update_dependency: UNHCR backend updates
+  freshness_signal: not explicitly exposed
+
+quality:
+  completeness: high for refugee population data
+  strengths:
+    - direct access to official UNHCR API
+    - flexible filtering (origin, asylum, year)
+    - multiple abstraction levels (raw, counts, aggregates)
+  limitations:
+    - limited metadata exposure
+    - no explicit uncertainty or revision tracking
+    - limited schema enforcement
+
+risks:
+  hallucination:
+    level: low-to-medium
+    description: >
+      Reduced risk due to direct API grounding, but still dependent on
+      correct parameter usage.
+    mitigation:
+      - structured queries (COO/COA/year)
+  truncation:
+    level: low
+    description: depends on API response size
+  schema_drift:
+    level: medium
+    description: dependent on UNHCR API stability
+  stale_data:
+    level: low
+    description: direct API query minimizes lag
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - UNHCR Population API
+  ecosystem:
+    overlaps:
+      - other UNHCR MCP implementations
+      - statistical MCPs (UNICEF, WB, OECD)
+  duplicates_known:
+    - internal or unpublished UNHCR MCPs (possible)
+  interoperability:
+    standards:
+      - ISO3 country codes
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  rate_limits: not documented
+  deployment:
+    - local Python server
+    - optional hosted deployment (Smithery.ai)
+
+performance:
+  response_mode: API-driven
+  latency: dependent on UNHCR API
+  scaling:
+    - local instance scaling
+    - hosted scaling via Smithery
+
+usage:
+  intended_users:
+    - AI assistants
+    - developers building migration/displacement tools
+    - analysts exploring refugee statistics
+  typical_use_cases:
+    - refugee flows by origin country
+    - asylum trends in host countries
+    - global displacement snapshots
+  not_recommended_for:
+    - bulk ETL without batching strategy
+
+prompting:
+  recommended_patterns:
+    - always specify ISO country codes
+    - include year filters to limit query scope
+    - use dedicated tools (count vs raw data) appropriately
+  anti_hallucination:
+    - rely on structured parameters rather than free text
+    - cross-check against UNHCR portal if critical
+
+development:
+  language: Python
+  runtime:
+    entrypoint: app.py
+  dependencies:
+    - requests
+    - MCP-compatible framework
+  containerization:
+    - Dockerfile provided
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/rvibek/mcp_unhcr
+  maintained_by: MCP Registry contributors

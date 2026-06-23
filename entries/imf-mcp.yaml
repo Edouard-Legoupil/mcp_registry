@@ -1,0 +1,229 @@
+id: com.github.c-cf/imf-data-mcp
+name: IMF Data MCP Server
+description: >
+  MCP server providing structured access to IMF economic data via the IMF SDMX API.
+  Enables AI agents to discover datasets, inspect dimensions, and retrieve time
+  series data across macroeconomic, financial, and development domains.
+
+owner:
+  organisation: Independent
+  maintainers:
+    - c-cf (C. Chu)
+    - contributors (Aaron Bockelie, Nikita Strelkovskii)
+  repository: https://github.com/c-cf/imf-data-mcp
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-04 (recent commit ~2 months ago)】
+  version: 0.2.0 (latest documented)】
+  completeness: working MCP server with structured tool workflow
+
+data_source:
+  name: IMF Data (data.imf.org)
+  type: statistical database
+  access:
+    protocol: SDMX 3.0 API
+    format: SDMX-JSON
+    authentication: none required
+  endpoint:
+    base_url: https://data.imf.org】
+  coverage:
+    databases: ~155 datasets】
+    domains:
+      - inflation (CPI, PPI)
+      - national accounts
+      - balance of payments
+      - exchange rates
+      - fiscal data
+      - monetary statistics
+      - financial soundness
+      - SDG indicators
+  standards:
+    - SDMX
+  note: >
+    Migrated from deprecated dataservices API to modern SDMX 3.0 endpoint.】
+
+scope:
+  data_types:
+    - time series
+    - macroeconomic indicators
+  granularity:
+    - country-level
+    - time-based (monthly, quarterly, annual)
+  dimensions:
+    - country
+    - indicator-specific parameters
+    - frequency
+  example_datasets:
+    - CPI (Consumer Price Index)
+    - BOP (Balance of Payments)
+    - GFS (Government Finance Statistics)】
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (CLI execution)
+  deployment:
+    - local Python execution
+    - CLI integration via uvx or pip】
+  tools:
+    - name: imf_list_databases
+      description: list all IMF datasets (~155)
+    - name: imf_search_databases
+      description: search datasets by keyword
+    - name: imf_get_parameter_defs
+      description: inspect dataset dimensions
+    - name: imf_get_parameter_codes
+      description: list valid codes for parameters
+    - name: imf_fetch_data
+      description: fetch filtered time series data】
+
+capabilities:
+  pagination:
+    supported: implicit via API
+  filtering:
+    supported: strong (multi-dimensional)
+    parameters:
+      - database_id
+      - country
+      - frequency
+      - time range
+  validation:
+    supported: strong
+    mechanism:
+      - explicit parameter discovery (schema introspection)
+  caching:
+    supported: indirect via imfp library
+  rate_limiting:
+    enforced: yes (~10 requests / 5 sec)】
+    handling:
+      - automatic retries via imfp library】
+  workflow_guidance:
+    supported: yes (stepwise query pattern)
+
+provenance:
+  level: direct_wrapper
+  source_of_truth: IMF SDMX API
+  data_pipeline:
+    - step: MCP tool invocation
+    - step: imfp library constructs SDMX query
+    - step: request to IMF API
+    - step: response formatted for agent
+  transformation:
+    minimal (structured SDMX query + formatting)
+  storage:
+    stateless
+  attribution_required: true
+  citation: "Source: IMF Data (data.imf.org)"
+  ownership_note: >
+    Data owned by IMF; MCP provides structured access layer.
+
+freshness:
+  sync_mode: real-time API calls
+  update_dependency: IMF publication cycles
+  freshness_signal: implicit via time series metadata
+
+quality:
+  completeness: high (broad macroeconomic coverage)
+  strengths:
+    - strong schema introspection (dimensions, codes)
+    - structured query workflow
+    - SDMX compliance
+  limitations:
+    - requires multi-step queries (less conversational)
+    - limited UX abstraction vs enriched MCPs
+    - API rate limits
+
+risks:
+  hallucination:
+    level: low
+    description: strong grounding via structured parameter flow
+  truncation:
+    level: low
+  schema_drift:
+    level: low
+    description: SDMX provides stable schema
+  stale_data:
+    level: low
+  usability_risk:
+    level: medium
+    description: multi-step workflow may lead to misuse if misunderstood
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - stale_data
+    - schema_drift
+    - grounding_failure
+
+relationships:
+  upstream:
+    - IMF SDMX API
+  dependencies:
+    - imfp library (API wrapper)
+  ecosystem:
+    archetype: direct_wrapper
+    comparable_to:
+      - FRED MCP (but more structured workflow)
+      - World Bank MCP (but richer parameter system)
+  interoperability:
+    standards:
+      - SDMX
+      - country and indicator codes
+
+security:
+  authentication_required: false
+  data_sensitivity: public
+  license: Apache 2.0】
+  rate_limit_handling: built-in retry logic
+
+performance:
+  response_mode: API-driven
+  latency: dependent on IMF endpoint
+  scaling:
+    - limited by API rate limits
+  optimization:
+    - batching via structured queries
+    - retry handling
+
+usage:
+  intended_users:
+    - data scientists
+    - economists
+    - AI agents performing macroeconomic analysis
+  typical_use_cases:
+    - inflation tracking
+    - macroeconomic comparisons
+    - time series extraction
+  not_recommended_for:
+    - one-shot casual queries (requires stepwise workflow)
+
+prompting:
+  recommended_patterns:
+    - follow structured workflow:
+        1. search datasets
+        2. inspect parameters
+        3. fetch data
+  anti_hallucination:
+    - rely on parameter codes rather than free text
+    - validate dimension values before querying
+
+development:
+  language: Python
+  runtime:
+    - CLI tool (`imf-data-mcp`)
+  package_manager:
+    - uv / pip】
+  dependencies:
+    - imfp library
+  testing:
+    - included test suite
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/c-cf/imf-data-mcp
+  maintained_by: MCP Registry contributors

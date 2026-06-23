@@ -1,0 +1,42 @@
+mcp_entry:
+
+  id: string
+  name: string
+
+  classification:
+    archetype: string
+    domain: string
+    primary_mode: string
+    capability_level: string
+
+  provenance:
+    level: string
+    source_of_truth: string
+
+  capabilities:
+    validation: boolean
+    caching: boolean
+    analytics: boolean
+    orchestration: boolean
+
+  risks:
+    incident_tags:
+      - string
+
+  quality:
+    completeness: low|medium|high
+    complexity: low|medium|high
+
+  interfaces:
+    protocol: MCP
+    transport:
+      - stdio
+      - http
+      - sse
+
+  usage:
+    typical_use_cases:
+      - string
+
+  relationships:
+    archetype_family: string

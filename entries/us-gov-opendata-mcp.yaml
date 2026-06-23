@@ -1,0 +1,262 @@
+id: com.github.lzinga/us-gov-open-data-mcp
+name: US Government Open Data MCP
+description: >
+  MCP server and TypeScript SDK that integrates 40+ U.S. government data APIs
+  into a unified interface with hundreds of tools, enabling AI agents to query,
+  cross-reference, and analyze economic, health, legislative, financial, and
+  environmental data across agencies.
+
+owner:
+  organisation: Independent (community-driven)
+  maintainer: lzinga
+  repository: https://github.com/lzinga/us-gov-open-data-mcp
+
+status:
+  maturity: advanced
+  lifecycle: active
+  last_updated: 2026 (recent commits, 78+ commits total) 【1-746030】
+  version: multiple releases (no strict semantic version enforced)
+  completeness: large-scale MCP with extensive tool coverage and SDK
+
+data_source:
+  type: multi-source aggregation
+  sources:
+    categories:
+      economic:
+        - FRED
+        - Treasury
+        - BLS
+        - BEA
+      legislative:
+        - Congress.gov
+        - Federal Register
+      financial:
+        - FEC
+        - SEC
+        - FDIC
+      health:
+        - CDC
+        - FDA
+        - NIH
+      environment:
+        - EPA
+        - NOAA
+        - USGS
+      demographics:
+        - Census
+        - HUD
+      others:
+        - ClinicalTrials.gov
+        - USAspending
+        - World Bank 【1-746030】
+  access:
+    protocol: multiple REST APIs
+    authentication:
+      - some APIs require keys
+      - many are keyless 【1-746030】
+  coverage:
+    domains:
+      - economy
+      - health
+      - legislation
+      - finance
+      - environment
+      - education
+      - demographics
+    geography: primarily United States (with some global sources)
+
+scope:
+  data_types:
+    - time series
+    - tabular datasets
+    - documents (legislation, regulations)
+    - event data
+  granularity:
+    - national → local (varies by API)
+  features:
+    - cross-agency analysis
+    - multi-domain querying
+    - programmatic API access via SDK
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio
+    - HTTP streaming 【1-746030】
+  deployment:
+    - npx (Node.js runtime)
+    - Docker (optional)
+  tools:
+    count: 250–300+ tools
+    structure:
+      - one tool per API endpoint/module
+    modular_loading:
+      supported: true
+      example: "--modules fred,treasury,congress"
+  sdk:
+    supported: true
+    language: TypeScript
+    description: APIs callable directly without MCP 【1-746030】
+
+capabilities:
+  pagination:
+    supported: API-dependent
+  filtering:
+    supported: strong (API-specific parameters)
+  aggregation:
+    supported: implicit (via multi-tool orchestration)
+  cross_referencing:
+    supported: yes
+    description: >
+      Designed to combine data across agencies (e.g., FDA + lobbying + finance). 【1-746030】
+  caching:
+    supported: yes
+    type: disk-backed caching 【1-746030】
+  rate_limiting:
+    supported: yes
+    mechanism:
+      - token-bucket limiter
+      - retry with exponential backoff 【1-746030】
+  computation:
+    supported: yes
+    description: >
+      WASM sandbox for executing code to process large results efficiently. 【1-746030】
+
+provenance:
+  level: aggregated
+  source_of_truth: multiple U.S. government agencies
+  data_pipeline:
+    - step: MCP tool selection
+    - step: API request(s) to one or more agencies
+    - step: optional transformation / combination
+    - step: response to agent
+  transformation:
+    description: >
+      Aggregation, normalization, and optional computation across multiple sources.
+  storage:
+    - disk cache
+  attribution_required: yes (source-specific)
+  ownership_note: >
+    Data is sourced from multiple official government APIs; MCP provides aggregation layer.
+
+freshness:
+  sync_mode: real-time API queries + cache
+  update_dependency: upstream APIs
+  freshness_signal: not standardized across sources
+
+quality:
+  completeness: very high (breadth across domains)
+  strengths:
+    - unmatched breadth of data sources (40+ APIs)
+    - strong cross-domain analysis capability
+    - SDK + MCP dual interface
+    - advanced features (caching, computation, modular loading)
+  limitations:
+    - heterogeneous schemas across APIs
+    - varying quality and reliability per source
+    - higher complexity vs simpler MCPs
+
+risks:
+  hallucination:
+    level: medium
+    description: >
+      Aggregation and cross-referencing introduce risk of misinterpretation
+      if sources conflict or are incorrectly combined.
+  inconsistency:
+    level: high
+    description: multiple APIs with different schemas and standards
+  schema_drift:
+    level: high
+    description: dependent on many external APIs
+  stale_data:
+    level: medium
+    description: caching layer may diverge from live data
+  orchestration_risk:
+    level: medium-high
+    description: errors may arise from combining outputs across tools
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - conflicting_sources
+    - schema_drift
+    - stale_cache
+    - aggregation_error
+    - grounding_failure
+
+relationships:
+  upstream:
+    - 40+ government APIs (multi-agency)
+  ecosystem:
+    archetype: portal_wrapper
+    comparable_to:
+      - Medical MCP (multi-source)
+    extends:
+      - FRED MCP (included as module)
+      - Census MCP (partially covered)
+  interoperability:
+    standards:
+      - varies (no unified schema)
+  differentiation:
+    - cross-agency integration
+    - programmable SDK layer
+
+security:
+  authentication_required: partial (API keys for some sources)
+  data_sensitivity: public open data
+  execution_model:
+    - local runtime
+    - WASM sandbox for computation 【1-746030】
+  license: MIT 【1-746030】
+
+performance:
+  response_mode: multi-query aggregation
+  latency: variable (depends on APIs combined)
+  optimization:
+    - caching layer
+    - modular tool loading
+    - client-side computation
+  scalability:
+    - local execution
+    - modular architecture
+
+usage:
+  intended_users:
+    - AI assistants
+    - analysts needing cross-domain insights
+    - developers building complex data apps
+  typical_use_cases:
+    - multi-source policy analysis
+    - economic + health + legislative correlation
+    - “follow the money” investigations
+  not_recommended_for:
+    - strict single-source analysis (use simpler MCPs)
+
+prompting:
+  recommended_patterns:
+    - break queries into components (economic + legislative, etc.)
+    - explicitly specify domains/APIs
+    - use cross-referencing intentionally
+  anti_hallucination:
+    - verify results across sources
+    - avoid implicit assumptions when combining datasets
+
+development:
+  language: TypeScript / Node.js
+  runtime:
+    - Node.js (npx execution)
+  sdk:
+    - TypeScript client library 【1-746030】
+  architecture:
+    - modular API connectors
+    - tool-per-endpoint design
+  testing:
+    - Vitest
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/lzinga/us-gov-open-data-mcp
+  maintained_by: MCP Registry contributors

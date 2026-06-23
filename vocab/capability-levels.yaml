@@ -1,0 +1,13 @@
+capability_levels:
+
+  low:
+    description: Basic API calls, minimal abstraction
+
+  medium:
+    description: Filtering, metadata, structured outputs
+
+  high:
+    description: Validation, caching, structured schemas
+
+  advanced:
+    description: Analytics, orchestration, and workflows

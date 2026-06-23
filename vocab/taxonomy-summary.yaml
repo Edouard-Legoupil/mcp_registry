@@ -1,0 +1,24 @@
+taxonomy_summary:
+
+  evolution:
+
+    stage_1:
+      name: raw_access
+      description: Direct API wrappers
+
+    stage_2:
+      name: structured_access
+      description: Enriched wrappers with validation
+
+    stage_3:
+      name: domain_systems
+      description: Specialized or national data systems
+
+    stage_4:
+      name: ai_native_systems
+      description: Workflow-driven and intelligence systems
+
+  key_insight: >
+    MCP systems are evolving from simple API wrappers to
+    structured, validated, and intelligence-producing systems
+    optimized for AI agents.

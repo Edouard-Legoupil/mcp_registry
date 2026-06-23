@@ -1,0 +1,236 @@
+id: com.github.jamesanz/medical-mcp
+name: Medical MCP Server
+description: >
+  MCP server providing comprehensive access to authoritative medical data,
+  aggregating multiple global health and research sources including FDA, WHO,
+  PubMed, RxNorm, Google Scholar, and clinical guidelines into a unified interface
+  for AI agents.
+
+owner:
+  organisation: Independent
+  maintainer: JamesANZ
+  repository: https://github.com/JamesANZ/medical-mcp
+
+status:
+  maturity: experimental
+  lifecycle: active
+  last_updated: 2026-06 (recent commits ~3 weeks ago)
+  version: not explicitly versioned (managed via npm)
+  completeness: fully functional MCP server with rich multi-source integration
+
+data_source:
+  type: multi-source aggregation
+  sources:
+    - name: FDA Drug Database
+    - name: WHO Global Health Observatory
+    - name: PubMed (biomedical literature)
+    - name: RxNorm (drug nomenclature)
+    - name: Google Scholar
+    - name: ClinicalTrials.gov
+    - name: Cochrane Library
+    - name: Academic medical journals (NEJM, JAMA, Lancet, BMJ, Nature Medicine)
+    - name: AAP pediatric guidelines
+  access:
+    protocol: multiple upstream APIs
+    authentication: none required (local execution) 
+  coverage:
+    domains:
+      - drug information
+      - epidemiology and health statistics
+      - clinical guidelines
+      - biomedical literature
+      - pediatric health
+  documentation: https://github.com/JamesANZ/medical-mcp
+
+scope:
+  indicators:
+    - drug safety and labeling
+    - mortality and health indicators
+    - disease prevalence
+    - clinical guidelines
+  content_types:
+    - structured datasets (WHO stats, FDA data)
+    - unstructured literature (PubMed, journals)
+  disaggregation:
+    - varies by source (country, disease, population group)
+  domains:
+    - pharmacology
+    - epidemiology
+    - clinical practice
+    - pediatrics
+
+interface:
+  protocol: MCP
+  transport:
+    - stdio (local process)
+    - HTTP streaming support 
+  deployment:
+    - local (Node.js server)
+    - integration with Cursor, Claude Desktop 
+  tools:
+    categories:
+      drug_information:
+        - search-drugs
+        - get-drug-details
+        - search-drug-nomenclature
+      health_statistics:
+        - get-health-statistics
+      literature_search:
+        - search-medical-literature
+        - get-article-details
+        - search-google-scholar
+        - search-medical-databases
+        - search-medical-journals
+      clinical_guidelines:
+        - search-clinical-guidelines
+      pediatric:
+        - search-pediatric-guidelines
+        - search-pediatric-literature
+        - get-child-health-statistics
+        - search-pediatric-drugs
+        - search-aap-guidelines
+      system:
+        - get-cache-stats 
+
+capabilities:
+  pagination:
+    supported: implicit via upstream APIs
+  filtering:
+    supported: true
+    types:
+      - keyword search
+      - identifier-based lookup (PMID, NDC)
+  validation:
+    supported: partial (tool-level validation)
+  caching:
+    supported: true
+    features:
+      - cache statistics (hit rate, memory usage) 
+  multi_source_aggregation:
+    supported: true
+    description: combines results across multiple medical databases
+  error_handling:
+    behavior: tool-level responses with fallback across sources
+
+provenance:
+  level: aggregated
+  source_of_truth: multiple authoritative medical databases
+  data_pipeline:
+    - step: MCP tool invocation
+    - step: query to one or more upstream APIs
+    - step: aggregation / deduplication of results
+    - step: normalized response to client
+  transformation:
+    description: multi-source aggregation, deduplication, normalization
+  storage:
+    - local caching (optional)
+    - no central data persistence
+  attribution_required: yes (source-specific)
+  ownership_note: >
+    Data originates from multiple authoritative institutions; MCP acts as
+    an aggregation and access layer.
+
+freshness:
+  sync_mode: real-time queries + cache
+  update_dependency: upstream APIs (FDA, WHO, PubMed, etc.)
+  freshness_signal: not standardized; depends on source
+
+quality:
+  completeness: high (broad coverage across domains)
+  strengths:
+    - multi-source integration across major medical authorities
+    - wide functional surface (drugs, stats, literature, guidelines)
+    - pediatric specialization included
+  limitations:
+    - heterogeneous schemas across sources
+    - varying quality and update frequency
+    - limited explicit provenance per result
+
+risks:
+  hallucination:
+    level: medium
+    description: >
+      Aggregation layer introduces risk if sources conflict or if grounding
+      is not explicit in responses.
+    mitigation:
+      - reliance on authoritative databases
+      - structured tool use
+  inconsistency:
+    level: medium
+    description: multiple sources may provide conflicting results
+  schema_drift:
+    level: medium-high
+    description: dependent on multiple external APIs
+  stale_data:
+    level: low-to-medium
+    description: mitigated by real-time querying
+  overreach:
+    level: medium
+    description: risk of using general medical info for clinical decisions
+
+incident_reporting:
+  supported: indirect
+  mechanism:
+    - GitHub issues
+  suggested_tags:
+    - conflicting_sources
+    - stale_data
+    - grounding_failure
+    - schema_drift
+
+relationships:
+  upstream:
+    - FDA
+    - WHO
+    - PubMed
+    - RxNorm
+    - Google Scholar
+    - ClinicalTrials.gov
+  ecosystem:
+    category: aggregator MCP
+    complements:
+      - single-source statistical MCPs (UNICEF, WB, UNHCR)
+  interoperability:
+    standards:
+      - medical identifiers (PMID, NDC, RxNorm)
+
+security:
+  execution_model: local-first
+  data_privacy:
+    description: no external logging or tracking 
+  authentication_required: false
+
+performance:
+  response_mode: API-driven
+  latency: dependent on upstream API
+  constraints:
+    - limited to available API endpoints
+  scaling: local deployment
+
+usage:
+  intended_users:
+    - AI assistants
+    - healthcare researchers
+    - data analysts
+  typical_use_cases:
+    - medical data lookup
+    - healthcare statistics analysis
+    - research support
+  not_recommended_for:
+    - production healthcare systems
+    - patient care applications
+
+prompting:
+  recommended_patterns:
+    - specify data type and parameters clearly
+    - use tool descriptions to guide queries
+    - refine queries based on available tools
+  anti_hallucination:
+    - verify outputs against source documentation
+    - prefer structured tool outputs over free-text reasoning
+
+registry_metadata:
+  entry_created: 2026-06-23
+  entry_updated: 2026-06-23
+  source: https://github.com/jamesanz/medical-mcp
+  maintained_by: MCP Registry contributors

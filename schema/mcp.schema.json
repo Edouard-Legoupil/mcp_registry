@@ -1,0 +1,1108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "owner",
+    "status",
+    "data_source",
+    "scope",
+    "interface",
+    "capabilities",
+    "provenance",
+    "freshness",
+    "quality",
+    "risks",
+    "incident_reporting",
+    "relationships",
+    "security",
+    "performance",
+    "usage",
+    "prompting"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the MCP entry"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the MCP"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the MCP's purpose and capabilities"
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "organisation": {
+          "type": "string",
+          "description": "Organization responsible for the data or MCP"
+        },
+        "maintainer": {
+          "type": "string",
+          "description": "Individual or team maintaining the MCP"
+        },
+        "github": {
+          "type": "string",
+          "description": "GitHub repository URL"
+        },
+        "repository": {
+          "type": "string",
+          "description": "Repository URL"
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact information"
+        }
+      },
+      "required": ["organisation", "maintainer"]
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "maturity": {
+          "type": "string",
+          "description": "Maturity level (experimental, advanced, etc.)"
+        },
+        "lifecycle": {
+          "type": "string",
+          "description": "Lifecycle status (active, deprecated, etc.)"
+        },
+        "endorsement": {
+          "type": "string",
+          "description": "Official endorsement status"
+        },
+        "last_updated": {
+          "type": "string",
+          "description": "Last update date"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version information"
+        },
+        "completeness": {
+          "type": "string",
+          "description": "Completeness level"
+        }
+      }
+    },
+    "data_source": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the data source"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of data source"
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "protocol": {
+              "type": "string",
+              "description": "Access protocol (REST, SDMX, etc.)"
+            },
+            "format": {
+              "type": "string",
+              "description": "Data format"
+            },
+            "authentication": {
+              "type": "string",
+              "description": "Authentication requirements"
+            }
+          }
+        },
+        "endpoint": {
+          "type": "object",
+          "properties": {
+            "base_url": {
+              "type": "string",
+              "description": "Base URL of the data source"
+            }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "geography": {
+              "type": "string",
+              "description": "Geographical coverage"
+            },
+            "indicators": {
+              "type": "string",
+              "description": "Number of indicators"
+            },
+            "datasets": {
+              "type": "string",
+              "description": "Number of datasets"
+            },
+            "countries": {
+              "type": "string",
+              "description": "Number of countries covered"
+            },
+            "domains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Data domains covered"
+            },
+            "categories": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "description": "Number of categories"
+                }
+              }
+            }
+          }
+        },
+        "standards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Standards used by the data source"
+        },
+        "documentation": {
+          "type": "string",
+          "description": "Documentation URL"
+        },
+        "maintaining_body": {
+          "type": "string",
+          "description": "Organization maintaining the data source"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "disaggregation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Disaggregation dimensions"
+        },
+        "sdg_alignment": {
+          "type": "string",
+          "description": "Alignment with Sustainable Development Goals"
+        },
+        "unit_types": {
+          "type": "string",
+          "description": "Types of units used"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Capabilities of the MCP"
+        },
+        "granularity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Data granularity levels"
+        },
+        "data_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Types of data available"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Key features"
+        },
+        "typical_indicators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Typical indicators available"
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "description": "Interface protocol (MCP)"
+        },
+        "output_formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Supported output formats"
+        },
+        "tools": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "string",
+              "description": "Number of tools"
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Tool categories"
+            }
+          }
+        },
+        "transport": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Transport methods"
+        },
+        "deployment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Deployment methods"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Available resources"
+        },
+        "prompt_templates": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether prompt templates are supported"
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Example prompt templates"
+            }
+          }
+        },
+        "prompt_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Recommended prompt patterns"
+        },
+        "interaction_mode": {
+          "type": "string",
+          "description": "Interaction mode"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether pagination is supported"
+            },
+            "max_rows": {
+              "type": "integer",
+              "description": "Maximum rows per page"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Pagination metadata fields"
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether validation is supported"
+            },
+            "enforced": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Validated fields"
+            },
+            "mechanisms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Validation mechanisms"
+            }
+          }
+        },
+        "filtering": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether filtering is supported"
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Filterable parameters"
+            }
+          }
+        },
+        "caching": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "string",
+              "description": "Caching support status"
+            },
+            "delegated_to": {
+              "type": "string",
+              "description": "Caching delegation target"
+            }
+          }
+        },
+        "error_handling": {
+          "type": "object",
+          "properties": {
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Error handling features"
+            },
+            "behavior": {
+              "type": "string",
+              "description": "Error handling behavior"
+            }
+          }
+        },
+        "logging": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "string",
+              "description": "Logging support status"
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "string",
+              "description": "Validation support status"
+            }
+          }
+        },
+        "schema_navigation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Schema navigation support"
+            },
+            "description": {
+              "type": "string",
+              "description": "Schema navigation description"
+            }
+          }
+        },
+        "ai_guidance": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "AI guidance support"
+            }
+          }
+        },
+        "abstraction_layer": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Abstraction layer description"
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "description": "Provenance level (direct_wrapper, enriched_wrapper, etc.)"
+        },
+        "source_of_truth": {
+          "type": "string",
+          "description": "Source of truth for the data"
+        },
+        "data_pipeline": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Data pipeline steps"
+        },
+        "transformation": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Transformation description"
+            }
+          }
+        },
+        "storage": {
+          "type": "string",
+          "description": "Storage type"
+        },
+        "attribution_required": {
+          "type": "boolean",
+          "description": "Whether attribution is required"
+        },
+        "citation": {
+          "type": "string",
+          "description": "Recommended citation"
+        },
+        "ownership_note": {
+          "type": "string",
+          "description": "Ownership and licensing notes"
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "requirement": {
+              "type": "string",
+              "description": "Verification requirement"
+            },
+            "url": {
+              "type": "string",
+              "description": "Verification URL"
+            }
+          }
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "properties": {
+        "sync_mode": {
+          "type": "string",
+          "description": "Synchronization mode"
+        },
+        "update_dependency": {
+          "type": "string",
+          "description": "Update dependency"
+        },
+        "freshness_signal": {
+          "type": "string",
+          "description": "Freshness signal method"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "completeness": {
+          "type": "string",
+          "description": "Data completeness level"
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Key strengths"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Known limitations"
+        }
+      }
+    },
+    "risks": {
+      "type": "object",
+      "properties": {
+        "hallucination": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "description": "Hallucination risk level"
+            },
+            "description": {
+              "type": "string",
+              "description": "Hallucination risk description"
+            },
+            "mitigation": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Mitigation strategies"
+            }
+          }
+        },
+        "truncation": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "description": "Truncation risk level"
+            },
+            "description": {
+              "type": "string",
+              "description": "Truncation risk description"
+            },
+            "mitigation": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Mitigation strategies"
+            }
+          }
+        },
+        "schema_drift": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "description": "Schema drift risk level"
+            },
+            "description": {
+              "type": "string",
+              "description": "Schema drift risk description"
+            }
+          }
+        },
+        "stale_data": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "description": "Stale data risk level"
+            },
+            "mitigation": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Mitigation strategies"
+            }
+          }
+        },
+        "interpretation_risk": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "description": "Interpretation risk level"
+            },
+            "description": {
+              "type": "string",
+              "description": "Interpretation risk description"
+            }
+          }
+        },
+        "complexity_risk": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "description": "Complexity risk level"
+            },
+            "description": {
+              "type": "string",
+              "description": "Complexity risk description"
+            }
+          }
+        }
+      }
+    },
+    "incident_reporting": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "string",
+          "description": "Incident reporting support status"
+        },
+        "mechanism": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Incident reporting mechanisms"
+        },
+        "documentation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Incident reporting documentation"
+        },
+        "suggested_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Suggested tags for incident reporting"
+        }
+      }
+    },
+    "relationships": {
+      "type": "object",
+      "properties": {
+        "upstream": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Upstream dependencies"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Dependencies"
+        },
+        "ecosystem": {
+          "type": "object",
+          "properties": {
+            "archetype": {
+              "type": "string",
+              "description": "Ecosystem archetype"
+            },
+            "comparable_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Comparable MCPs"
+            },
+            "interoperability": {
+              "type": "object",
+              "properties": {
+                "standards": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Interoperability standards"
+                }
+              }
+            },
+            "differentiation": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Key differentiators"
+            }
+          }
+        },
+        "parallels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Parallel MCPs"
+        },
+        "duplicates_known": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Known duplicates"
+        },
+        "interoperability": {
+          "type": "object",
+          "properties": {
+            "standards": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Interoperability standards"
+            }
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "authentication_required": {
+          "type": "boolean",
+          "description": "Whether authentication is required"
+        },
+        "data_sensitivity": {
+          "type": "string",
+          "description": "Data sensitivity level"
+        },
+        "licensing": {
+          "type": "string",
+          "description": "Licensing information"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Security warnings"
+        },
+        "deployment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Deployment methods"
+        },
+        "containerization": {
+          "type": "object",
+          "properties": {
+            "provided": {
+              "type": "boolean",
+              "description": "Whether containerization is provided"
+            }
+          }
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "response_mode": {
+          "type": "string",
+          "description": "Response mode"
+        },
+        "latency": {
+          "type": "string",
+          "description": "Latency characteristics"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Performance constraints"
+        },
+        "scaling": {
+          "type": "string",
+          "description": "Scaling characteristics"
+        },
+        "optimization": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Performance optimizations"
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "intended_users": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Intended user groups"
+        },
+        "typical_use_cases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Typical use cases"
+        },
+        "not_recommended_for": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Use cases not recommended"
+        }
+      }
+    },
+    "prompting": {
+      "type": "object",
+      "properties": {
+        "recommended_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Recommended prompting patterns"
+        },
+        "anti_hallucination": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Anti-hallucination strategies"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether pagination is supported"
+            },
+            "max_rows": {
+              "type": "integer",
+              "description": "Maximum rows per page"
+            },
+            "metadata": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Pagination metadata fields"
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether validation is supported"
+            },
+            "enforced": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Validated fields"
+            },
+            "mechanisms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Validation mechanisms"
+            }
+          }
+        },
+        "filtering": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Whether filtering is supported"
+            },
+            "parameters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Filterable parameters"
+            }
+          }
+        },
+        "caching": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "string",
+              "description": "Caching support status"
+            },
+            "delegated_to": {
+              "type": "string",
+              "description": "Caching delegation target"
+            }
+          }
+        },
+        "error_handling": {
+          "type": "object",
+          "properties": {
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Error handling features"
+            },
+            "behavior": {
+              "type": "string",
+              "description": "Error handling behavior"
+            }
+          }
+        },
+        "logging": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "string",
+              "description": "Logging support status"
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "string",
+              "description": "Validation support status"
+            }
+          }
+        },
+        "schema_navigation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "Schema navigation support"
+            },
+            "description": {
+              "type": "string",
+              "description": "Schema navigation description"
+            }
+          }
+        },
+        "ai_guidance": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean",
+              "description": "AI guidance support"
+            }
+          }
+        },
+        "abstraction_layer": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Abstraction layer description"
+            }
+          }
+        }
+      }
+    },
+    "development": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "description": "Development language"
+        },
+        "runtime": {
+          "type": "object",
+          "properties": {
+            "execution": {
+              "type": "string",
+              "description": "Runtime execution method"
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Dependencies"
+        },
+        "deployment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Deployment methods"
+        },
+        "packaging": {
+          "type": "object",
+          "properties": {
+            "published": {
+              "type": "boolean",
+              "description": "Whether published as package"
+            }
+          }
+        },
+        "architecture": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Architecture description"
+            }
+          }
+        },
+        "testing": {
+          "type": "object",
+          "properties": {
+            "test_suite": {
+              "type": "string",
+              "description": "Testing framework used"
+            }
+          }
+        }
+      }
+    },
+    "registry_metadata": {
+      "type": "object",
+      "properties": {
+        "entry_created": {
+          "type": "string",
+          "description": "Entry creation date"
+        },
+        "entry_updated": {
+          "type": "string",
+          "description": "Entry last update date"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source repository"
+        },
+        "maintained_by": {
+          "type": "string",
+          "description": "Maintenance entity"
+        }
+      }
+    }
+  }
+}
